@@ -230,67 +230,9 @@
 
 .hero-visual {
   position: relative;
-  min-height: 510px;
+  min-height: 420px;
   display: grid;
   place-items: center;
-}
-
-.hero-glow {
-  position: absolute;
-  width: 430px;
-  height: 430px;
-  border-radius: 50%;
-  background: #ff6b2418;
-  filter: blur(90px);
-}
-
-.hero-image-wrap {
-  position: relative;
-  width: min(100%, 520px);
-  height: 460px;
-  z-index: 1;
-}
-
-.hero-food {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  mask-image: radial-gradient(ellipse, #000 52%, transparent 73%);
-  filter: drop-shadow(0 25px 40px #000);
-  animation: foodFloat 5s ease-in-out infinite;
-}
-
-@keyframes foodFloat {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-15px) rotate(2deg); }
-}
-
-.floating-tag {
-  position: absolute;
-  z-index: 2;
-  background: #1c1c1c;
-  border: 1px solid #ffffff20;
-  padding: 13px 18px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  box-shadow: 0 10px 35px #0008;
-}
-
-.tag-top {
-  top: 65px;
-  right: 0;
-  color: var(--orange);
-}
-
-.tag-bottom {
-  bottom: 75px;
-  left: 0;
-  color: #ffc15b;
 }
 
 .hero-number {
@@ -376,6 +318,28 @@
   transform: translateY(-6px);
 }
 
+.category-card.is-active {
+  border-color: #ff6b24;
+  background: #24201d;
+}
+
+.menu-item-btn {
+  border: 1px solid #ff6b2460;
+  color: #ff6b24;
+  background: transparent;
+  padding: 8px 16px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.menu-item-btn:hover {
+  background: #ff6b24;
+  color: #fff;
+}
+
 .category-icon {
   font-size: 38px;
 }
@@ -436,15 +400,16 @@
 }
 
 .restaurant-image {
-  height: 245px;
   position: relative;
   overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #191919;
 }
 
 .restaurant-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform .6s;
 }
 
@@ -636,10 +601,6 @@
     font-size: clamp(70px, 10vw, 100px);
   }
 
-  .hero-image-wrap {
-    height: 350px;
-  }
-
   .category-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -696,19 +657,6 @@
 
   .hero-visual {
     min-height: 370px;
-  }
-
-  .hero-image-wrap {
-    height: 340px;
-  }
-
-  .tag-top {
-    top: 35px;
-    right: 0;
-  }
-
-  .tag-bottom {
-    bottom: 45px;
   }
 
   .hero-bottom-label {

@@ -12,6 +12,7 @@ html {
 }
 
 body {
+  cursor: none;
   width: 100%;
   min-width: 320px;
   min-height: 100vh;
@@ -20,6 +21,37 @@ body {
   display: block;
   overflow-x: hidden;
   background: #101010;
+}
+
+* {
+  cursor: none !important;
+}
+
+.cravely-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+}
+
+.cravely-cursor img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+input, textarea {
+  cursor: text !important;
+}
+
+input, textarea {
+  cursor: text !important;
 }
 
 #root {
