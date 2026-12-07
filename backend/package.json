@@ -8,7 +8,6 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "build": "prisma generate",
-    "vercel-build": "prisma generate && prisma migrate deploy",
     "seed": "node prisma/seed.js",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
