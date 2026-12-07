@@ -4,7 +4,9 @@
 // deploy` can be applied to an existing database without dropping data.
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // "native" covers local dev; the rhel target is required on Vercel/AWS Lambda.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
