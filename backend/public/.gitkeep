@@ -1,0 +1,2 @@
+# Static asset root for the Vercel build of the CRAVELY API.
+# The API itself is served by /api, which every path is rewritten to.
