@@ -57,6 +57,32 @@ export default function Account() {
     loadAll();
   }, [loadAll]);
 
+  // Keep customer order statuses in sync with admin/owner updates.
+  useEffect(() => {
+    if (tab !== "orders") return undefined;
+    let alive = true;
+    const refresh = async () => {
+      try {
+        const data = await api.get("/api/orders?limit=20");
+        if (alive) setOrders(data.orders || []);
+      } catch {
+        // Ignore background refresh errors.
+      }
+    };
+    const timer = setInterval(refresh, 5000);
+    const onFocus = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onFocus);
+    return () => {
+      alive = false;
+      clearInterval(timer);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onFocus);
+    };
+  }, [tab]);
+
   function flash(message) {
     setNotice(message);
     setError("");

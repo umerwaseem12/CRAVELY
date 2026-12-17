@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Plus, ShieldCheck } from "lucide-react";
+import { Plus, ShieldCheck, Trash2 } from "lucide-react";
 import { api } from "../lib/api";
 import {
   ORDER_STATUS_FLOW,
@@ -136,9 +136,26 @@ export default function AdminDashboard() {
 
   async function setOrderStatus(order, status) {
     try {
+      setError("");
       await api.patch(`/api/admin/orders/${order.id}/status`, { status });
-      await loadTab("orders");
+      await Promise.all([loadTab("orders"), loadStats()]);
       flash("Order status updated");
+    } catch (err) {
+      setError(err.message);
+      await loadTab("orders").catch(() => {});
+    }
+  }
+
+  async function deleteOrder(order) {
+    const ok = window.confirm(
+      `Delete order ${order.orderNumber}? This cannot be undone.`
+    );
+    if (!ok) return;
+    try {
+      setError("");
+      await api.delete(`/api/admin/orders/${order.id}`);
+      await Promise.all([loadTab("orders"), loadStats()]);
+      flash("Order deleted");
     } catch (err) {
       setError(err.message);
     }
@@ -420,6 +437,7 @@ export default function AdminDashboard() {
                   <th>Placed</th>
                   <th>Total</th>
                   <th>Status</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -443,6 +461,16 @@ export default function AdminDashboard() {
                         ))}
                         <option value="CANCELLED">Cancelled</option>
                       </select>
+                    </td>
+                    <td className="row-actions">
+                      <button
+                        type="button"
+                        className="link-btn danger"
+                        onClick={() => deleteOrder(order)}
+                        title="Delete order"
+                      >
+                        <Trash2 size={13} /> Delete
+                      </button>
                     </td>
                   </tr>
                 ))}

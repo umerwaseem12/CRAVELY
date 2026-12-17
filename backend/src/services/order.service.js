@@ -335,11 +335,20 @@ export async function updateOrderStatus(user, orderId, status, note) {
   if (!order) throw ApiError.notFound("Order not found");
   await assertRestaurantAccess(user, order.restaurantId);
 
-  const allowed = TRANSITIONS[order.status] || [];
-  if (!allowed.includes(status)) {
-    throw ApiError.badRequest(
-      `An order that is ${order.status} cannot be moved to ${status}`
-    );
+  const isAdmin = user.role === "ADMIN";
+
+  // Admins can set any status (including moving an order back, e.g. to PENDING).
+  if (!isAdmin && order.status !== status) {
+    const allowed = TRANSITIONS[order.status] || [];
+    if (!allowed.includes(status)) {
+      throw ApiError.badRequest(
+        `An order that is ${order.status} cannot be moved to ${status}`
+      );
+    }
+  }
+
+  if (order.status === status) {
+    return getOrder(user, orderId);
   }
 
   const historyNote = note || `Status changed to ${status}`;
@@ -381,6 +390,18 @@ export async function updateOrderStatus(user, orderId, status, note) {
       });
     }
 
+    // Moving an order back to an active state resets payment/delivery flags.
+    if (["PENDING", "CONFIRMED", "PREPARING", "READY"].includes(status)) {
+      await tx.payment.updateMany({
+        where: { orderId: order.id },
+        data: { status: "PENDING", paidAt: null },
+      });
+      await tx.delivery.updateMany({
+        where: { orderId: order.id },
+        data: { status: "PENDING", deliveredAt: null },
+      });
+    }
+
     await tx.notification.create({
       data: {
         userId: order.userId,
@@ -392,6 +413,32 @@ export async function updateOrderStatus(user, orderId, status, note) {
   });
 
   return getOrder(user, orderId);
+}
+
+export async function deleteOrderByAdmin(orderId) {
+  const order = await prisma.order.findUnique({
+    where: { id: orderId },
+    select: { id: true, couponId: true },
+  });
+  if (!order) throw ApiError.notFound("Order not found");
+
+  await prisma.$transaction(async (tx) => {
+    await tx.notification.deleteMany({ where: { orderId: order.id } });
+    await tx.orderStatusHistory.deleteMany({ where: { orderId: order.id } });
+    await tx.payment.deleteMany({ where: { orderId: order.id } });
+    await tx.delivery.deleteMany({ where: { orderId: order.id } });
+    await tx.orderItem.deleteMany({ where: { orderId: order.id } });
+    await tx.order.delete({ where: { id: order.id } });
+
+    if (order.couponId) {
+      await tx.coupon.updateMany({
+        where: { id: order.couponId, usedCount: { gt: 0 } },
+        data: { usedCount: { decrement: 1 } },
+      });
+    }
+  });
+
+  return { deleted: true, id: orderId };
 }
 
 export async function listOrdersForOwner(user, { status, restaurantId, page = 1, limit = 20 }) {

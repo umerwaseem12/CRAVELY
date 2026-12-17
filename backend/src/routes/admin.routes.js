@@ -38,6 +38,7 @@ router.patch(
   validate({ params: idParam, body: orderStatusSchema }),
   controller.updateOrderStatus
 );
+router.delete("/orders/:id", validate({ params: idParam }), controller.deleteOrder);
 
 router.get("/reviews", controller.reviews);
 router.patch(

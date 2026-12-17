@@ -66,6 +66,11 @@ export async function updateOrderStatus(req, res) {
   res.json({ success: true, ...result });
 }
 
+export async function deleteOrder(req, res) {
+  const result = await orderService.deleteOrderByAdmin(req.params.id);
+  res.json({ success: true, ...result });
+}
+
 export async function reviews(req, res) {
   const result = await adminService.listAllReviews({
     page: Number(req.query.page) || 1,

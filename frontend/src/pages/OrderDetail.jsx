@@ -14,21 +14,36 @@ export default function OrderDetail() {
   const [error, setError] = useState("");
   const [cancelling, setCancelling] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
       const data = await api.get(`/api/orders/${id}`);
       setOrder(data.order);
       setError("");
     } catch (err) {
-      setError(err.message);
+      if (!silent) setError(err.message);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, [id]);
 
   useEffect(() => {
     load();
+  }, [load]);
+
+  // Pick up admin/owner status changes without a manual refresh.
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") load(true);
+    };
+    const timer = setInterval(refresh, 5000);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
   }, [load]);
 
   async function cancelOrder() {
@@ -83,7 +98,7 @@ export default function OrderDetail() {
           <p className="page-sub">Placed {formatDate(order.placedAt)}</p>
         </div>
         <div className="head-actions">
-          <button type="button" className="btn btn-ghost btn-sm" onClick={load}>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => load()}>
             <RefreshCw size={14} /> Refresh
           </button>
           {canCancel ? (
