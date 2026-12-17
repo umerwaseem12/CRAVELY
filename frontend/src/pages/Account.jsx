@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Heart, MapPin, Plus, Trash2 } from "lucide-react";
+import { MapPin, Plus, Trash2 } from "lucide-react";
 import { api } from "../lib/api";
 import { money, ORDER_STATUS_LABELS, formatDate, statusTone } from "../lib/format";
 import { useAuth } from "../context/AuthContext";
@@ -11,7 +11,6 @@ const TABS = [
   { id: "orders", label: "My orders" },
   { id: "profile", label: "Profile" },
   { id: "addresses", label: "Addresses" },
-  { id: "favorites", label: "Favourites" },
 ];
 
 const EMPTY_ADDRESS = { label: "Home", line1: "", city: "", area: "", phone: "", isDefault: false };
@@ -19,11 +18,11 @@ const EMPTY_ADDRESS = { label: "Home", line1: "", city: "", area: "", phone: "",
 export default function Account() {
   const { user, setUser } = useAuth();
   const [params, setParams] = useSearchParams();
-  const tab = params.get("tab") || "orders";
+  const rawTab = params.get("tab") || "orders";
+  const tab = TABS.some((entry) => entry.id === rawTab) ? rawTab : "orders";
 
   const [orders, setOrders] = useState([]);
   const [addresses, setAddresses] = useState([]);
-  const [favorites, setFavorites] = useState([]);
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -38,14 +37,12 @@ export default function Account() {
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {
-      const [orderData, addressData, favoriteData] = await Promise.all([
+      const [orderData, addressData] = await Promise.all([
         api.get("/api/orders?limit=20"),
         api.get("/api/users/me/addresses"),
-        api.get("/api/favorites"),
       ]);
       setOrders(orderData.orders || []);
       setAddresses(addressData.addresses || []);
-      setFavorites(favoriteData.favorites || []);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -151,10 +148,6 @@ export default function Account() {
     setAddresses((current) => current.filter((address) => address.id !== id));
   }
 
-  async function removeFavorite(id) {
-    await api.delete(`/api/favorites/${id}`);
-    setFavorites((current) => current.filter((favorite) => favorite.id !== id));
-  }
 
   return (
     <div className="page">
@@ -336,54 +329,6 @@ export default function Account() {
                       onClick={() => deleteAddress(address.id)}
                     >
                       <Trash2 size={13} /> Remove
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-      ) : null}
-
-      {tab === "favorites" ? (
-        <section className="panel">
-          <h2>Favourites</h2>
-          {favorites.length === 0 ? (
-            <p className="form-hint">Tap the heart on a restaurant to save it here.</p>
-          ) : (
-            <div className="favorite-list">
-              {favorites.map((favorite) => (
-                <div key={favorite.id} className="favorite-item">
-                  {favorite.restaurant ? (
-                    <Link to={`/restaurant/${favorite.restaurant.slug}`}>
-                      <img src={favorite.restaurant.image} alt="" />
-                      <div>
-                        <strong>{favorite.restaurant.name}</strong>
-                        <span>{favorite.restaurant.city}</span>
-                      </div>
-                    </Link>
-                  ) : (
-                    <Link to={`/restaurant/${favorite.menuItem?.restaurant?.slug || ""}`}>
-                      <img src={favorite.menuItem?.image} alt="" />
-                      <div>
-                        <strong>{favorite.menuItem?.name}</strong>
-                        <span>{favorite.menuItem?.restaurant?.name}</span>
-                      </div>
-                    </Link>
-                  )}
-                  <div className="favorite-side">
-                    <strong>
-                      {favorite.restaurant
-                        ? money(favorite.restaurant.deliveryFee)
-                        : money(favorite.menuItem?.price)}
-                    </strong>
-                    <button
-                      type="button"
-                      className="icon-btn danger"
-                      onClick={() => removeFavorite(favorite.id)}
-                      aria-label="Remove favourite"
-                    >
-                      <Heart size={14} fill="currentColor" />
                     </button>
                   </div>
                 </div>
