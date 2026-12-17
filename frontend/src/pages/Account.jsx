@@ -6,6 +6,7 @@ import { money, ORDER_STATUS_LABELS, formatDate, statusTone } from "../lib/forma
 import { useAuth } from "../context/AuthContext";
 import { Loader } from "../components/ui/Loader";
 import Modal from "../components/ui/Modal";
+import { useSeo } from "../lib/seo";
 
 const TABS = [
   { id: "orders", label: "My orders" },
@@ -16,6 +17,7 @@ const TABS = [
 const EMPTY_ADDRESS = { label: "Home", line1: "", city: "", area: "", phone: "", isDefault: false };
 
 export default function Account() {
+  useSeo({ title: "My Account", path: "/account", noindex: true });
   const { user, setUser } = useAuth();
   const [params, setParams] = useSearchParams();
   const rawTab = params.get("tab") || "orders";
@@ -148,7 +150,6 @@ export default function Account() {
     setAddresses((current) => current.filter((address) => address.id !== id));
   }
 
-
   return (
     <div className="page">
       {notice ? <div className="toast">{notice}</div> : null}
@@ -199,7 +200,7 @@ export default function Account() {
           <div className="empty-state">
             <h3>No orders yet</h3>
             <p>Your first CRAVELY order is waiting to happen.</p>
-            <Link to="/restaurants" className="btn btn-primary">
+            <Link to="/" className="btn btn-primary">
               Find food
             </Link>
           </div>

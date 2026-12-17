@@ -5,6 +5,7 @@
 
 generator client {
   provider      = "prisma-client-js"
+  output        = "../src/generated/prisma"
   // "native" covers local dev; the rhel target is required on Vercel/AWS Lambda.
   binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
@@ -12,6 +13,20 @@ generator client {
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+model EmailOtp {
+  id           String   @id @default(uuid())
+  email        String
+  codeHash     String
+  name         String
+  phone        String?
+  passwordHash String
+  attempts     Int      @default(0)
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+
+  @@index([email])
 }
 
 enum Role {
@@ -438,6 +453,17 @@ model Notification {
   order Order? @relation(fields: [orderId], references: [id], onDelete: Cascade)
 
   @@index([userId, isRead])
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
 }
 
 model PlatformSetting {

@@ -9,6 +9,8 @@ import favoriteRoutes from "./favorites.routes.js";
 import reviewRoutes from "./reviews.routes.js";
 import ownerRoutes from "./owner.routes.js";
 import adminRoutes from "./admin.routes.js";
+import chatRoutes from "./chat.routes.js";
+import contactRoutes from "./contact.routes.js";
 
 const router = Router();
 
@@ -22,5 +24,7 @@ router.use("/favorites", favoriteRoutes);
 router.use("/reviews", reviewRoutes);
 router.use("/owner", ownerRoutes);
 router.use("/admin", adminRoutes);
+router.use("/chat", chatRoutes);
+router.use("/contact", contactRoutes);
 
 export default router;

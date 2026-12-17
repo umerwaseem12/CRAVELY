@@ -1,10 +1,12 @@
 import { z } from "zod";
 import { Router } from "express";
 import * as controller from "../controllers/admin.controller.js";
+import * as contactController from "../controllers/contact.controller.js";
 import { authenticate, requireRole } from "../middleware/auth.js";
 import { validate } from "../middleware/validate.js";
 import {
   adminUserUpdateSchema,
+  contactReplySchema,
   couponSchema,
   orderStatusSchema,
   restaurantModerationSchema,
@@ -41,6 +43,13 @@ router.patch(
 router.delete("/orders/:id", validate({ params: idParam }), controller.deleteOrder);
 
 router.get("/reviews", controller.reviews);
+router.get("/contact-messages", contactController.list);
+router.delete("/contact-messages/:id", validate({ params: idParam }), contactController.remove);
+router.post(
+  "/contact-messages/:id/reply",
+  validate({ params: idParam, body: contactReplySchema }),
+  contactController.reply
+);
 router.patch(
   "/reviews/:id",
   validate({ params: idParam, body: z.object({ isHidden: z.boolean() }) }),

@@ -1,9 +1,12 @@
 import { money, ORDER_STATUS_LABELS, statusTone } from "../../lib/format";
 
-export function StatCard({ label, value, hint, tone }) {
+export function StatCard({ label, value, hint, tone, icon }) {
   return (
     <article className={`stat-card ${tone ? `is-${tone}` : ""}`}>
-      <span>{label}</span>
+      <div className="stat-card-top">
+        <span>{label}</span>
+        {icon ? <span className="stat-card-icon">{icon}</span> : null}
+      </div>
       <strong>{value}</strong>
       {hint ? <em>{hint}</em> : null}
     </article>

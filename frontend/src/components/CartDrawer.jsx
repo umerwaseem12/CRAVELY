@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
@@ -9,6 +9,7 @@ export default function CartDrawer() {
     useCart();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
 
   if (!drawerOpen) return null;
 
@@ -49,9 +50,24 @@ export default function CartDrawer() {
             <ShoppingBag size={36} />
             <h3>Your cart is empty</h3>
             <p>Add something delicious from a restaurant menu.</p>
-            <Link to="/restaurants" className="btn btn-primary" onClick={() => setDrawerOpen(false)}>
-              Browse restaurants
-            </Link>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                setDrawerOpen(false);
+                if (location.pathname === "/") {
+                  const scroll = () => {
+                    const el = document.getElementById("categories");
+                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  };
+                  requestAnimationFrame(() => setTimeout(scroll, 50));
+                } else {
+                  navigate("/#categories");
+                }
+              }}
+            >
+              Go to menu
+            </button>
           </div>
         ) : (
           <>
@@ -121,7 +137,7 @@ export default function CartDrawer() {
                 <span>{money(deliveryFee)}</span>
               </div>
               <p className="drawer-note">
-                Coupons and delivery method are confirmed at checkout.
+                Delivery method is confirmed at checkout.
               </p>
               <button type="button" className="btn btn-primary btn-block" onClick={checkout}>
                 {user ? "Go to checkout" : "Sign in to checkout"}

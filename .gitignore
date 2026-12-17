@@ -11,3 +11,5 @@ backend/.claude/
 backend/.cursor/
 backend/.devin/
 backend/prisma.config.backup
+
+backend/src/generated/

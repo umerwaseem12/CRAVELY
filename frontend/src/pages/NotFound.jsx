@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
+import { useSeo } from "../lib/seo";
 
 export default function NotFound() {
+  useSeo({ title: "Page Not Found", noindex: true });
   return (
     <div className="page narrow">
       <div className="empty-state">

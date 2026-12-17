@@ -4,8 +4,10 @@ import { Check, Clock, MapPin, Phone, RefreshCw, X } from "lucide-react";
 import { api } from "../lib/api";
 import { ORDER_STATUS_FLOW, ORDER_STATUS_LABELS, formatDate, money, statusTone } from "../lib/format";
 import { Loader } from "../components/ui/Loader";
+import { useSeo } from "../lib/seo";
 
 export default function OrderDetail() {
+  useSeo({ title: "Order Details", noindex: true });
   const { id } = useParams();
   const [params] = useSearchParams();
   const justPlaced = params.get("placed") === "1";

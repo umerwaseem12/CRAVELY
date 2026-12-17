@@ -102,11 +102,17 @@ Do **not** run `prisma migrate reset` on a database that holds real data.
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Admin | `admin@cravely.pk` | `Admin@12345` |
+| Admin | `umer.waseem15483@gmail.com` | `umer12@34` |
 | Owner (CRAVELY Kitchen) | `owner@cravely.pk` | `Owner@12345` |
 | Customer | `customer@cravely.pk` | `Customer@12345` |
 
-Change or delete these before a public launch.
+Change or delete these before a public launch. To rotate any password from the backend folder:
+
+```bash
+node scripts/set-password.js umer.waseem15483@gmail.com
+```
+
+The script generates a strong password and prints it once.
 
 ## 5. API surface
 
@@ -166,6 +172,8 @@ Use a managed Postgres (Neon, Supabase, Railway, Render). Copy its connection st
    ```
    NODE_ENV=production
    PORT=<host provided>
+   HOST=0.0.0.0
+   TRUST_PROXY=1
    DATABASE_URL=postgresql://…?sslmode=require
    JWT_SECRET=<openssl rand -hex 32>
    CORS_ORIGINS=https://cravely-nine.vercel.app,https://your-domain.pk
@@ -179,8 +187,8 @@ Use a managed Postgres (Neon, Supabase, Railway, Render). Copy its connection st
 2. Build: `npm run build`, output `dist`
 3. Environment: `VITE_API_URL=https://<backend-host>` (no trailing slash)
 4. Redeploy — Vite env vars are baked in at build time, so changing the variable alone does nothing until a new build runs.
-5. Add the Vercel domain to `CORS_ORIGINS` on the backend. The API also accepts any
-   `https://cravely*.vercel.app` preview origin.
+5. Add the Vercel domain to `CORS_ORIGINS` on the backend. Only exact origins listed in
+   `CORS_ORIGINS` are accepted. Preview deployments need their own origin added explicitly.
 
 ### 8.4 Post-deploy checklist
 
@@ -196,8 +204,13 @@ Use a managed Postgres (Neon, Supabase, Railway, Render). Copy its connection st
 - JWT bearer tokens are stored in `localStorage`; all private endpoints verify the user and
   re-check `isActive` on every request. For a stricter XSS posture, move to httpOnly cookies at
   the cost of cross-site cookie configuration.
-- `helmet`, CORS allow-list, `express-rate-limit` (300 req/min global, 25/15min on auth),
-  Zod validation, centralised error handling and generic 5xx messages.
+- `helmet` (including CSP), strict CORS allow-list, `express-rate-limit` (300 req/min global,
+  25/15min on auth, 5/15min on contact, 20/min on chat), Zod validation, centralised error
+  handling and generic 5xx messages. Server error details are not returned to clients.
+- The API binds to `127.0.0.1` in development and `0.0.0.0` in production. `TRUST_PROXY`
+  controls how many reverse-proxy hops are trusted.
+- Admin accounts cannot be modified through the admin users endpoint, and settings only
+  accept known fields.
 - Secrets live only in environment variables (`.env` is git-ignored); never commit them.
 
 ## 10. Known limitations

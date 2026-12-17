@@ -38,10 +38,19 @@ export function AuthProvider({ children }) {
   }, []);
 
   const register = useCallback(async (payload) => {
-    const data = await api.post("/api/auth/register", payload, { auth: false });
+    // Starts signup: the backend emails a 6-digit code. Account is created by verifyOtp.
+    return api.post("/api/auth/register", payload, { auth: false });
+  }, []);
+
+  const verifyOtp = useCallback(async (email, code) => {
+    const data = await api.post("/api/auth/verify-otp", { email, code }, { auth: false });
     setToken(data.token);
     setUser(data.user);
     return data.user;
+  }, []);
+
+  const resendOtp = useCallback(async (email) => {
+    return api.post("/api/auth/resend-otp", { email }, { auth: false });
   }, []);
 
   const loginWithGoogle = useCallback(async (accessToken) => {
@@ -57,8 +66,19 @@ export function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, setUser, loading, login, register, loginWithGoogle, logout, refresh }),
-    [user, loading, login, register, loginWithGoogle, logout, refresh]
+    () => ({
+      user,
+      setUser,
+      loading,
+      login,
+      register,
+      verifyOtp,
+      resendOtp,
+      loginWithGoogle,
+      logout,
+      refresh,
+    }),
+    [user, loading, login, register, verifyOtp, resendOtp, loginWithGoogle, logout, refresh]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

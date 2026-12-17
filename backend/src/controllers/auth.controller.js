@@ -5,6 +5,16 @@ export async function register(req, res) {
   res.status(201).json({ success: true, ...result });
 }
 
+export async function verifyOtp(req, res) {
+  const result = await authService.verifyEmailOtp(req.valid.body);
+  res.status(201).json({ success: true, ...result });
+}
+
+export async function resendOtp(req, res) {
+  const result = await authService.resendOtp(req.valid.body);
+  res.json({ success: true, ...result });
+}
+
 export async function login(req, res) {
   const result = await authService.login(req.valid.body);
   res.json({ success: true, ...result });

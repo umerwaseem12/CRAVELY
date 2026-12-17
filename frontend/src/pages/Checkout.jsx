@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { MapPin, Plus, ShieldCheck, Tag } from "lucide-react";
+import { MapPin, Plus, ShieldCheck } from "lucide-react";
 import { api } from "../lib/api";
 import { money } from "../lib/format";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { Loader } from "../components/ui/Loader";
+import { useSeo } from "../lib/seo";
 
 const EXPRESS_FEE = 150;
 
 export default function Checkout() {
+  useSeo({ title: "Checkout", path: "/checkout", noindex: true });
   const { user } = useAuth();
   const { cart, loadServerCart } = useCart();
   const navigate = useNavigate();
@@ -30,9 +32,6 @@ export default function Checkout() {
   const [deliveryMethod, setDeliveryMethod] = useState("STANDARD");
   const [paymentMethod, setPaymentMethod] = useState("CASH_ON_DELIVERY");
   const [methods, setMethods] = useState([]);
-  const [couponCode, setCouponCode] = useState("");
-  const [coupon, setCoupon] = useState(null);
-  const [couponError, setCouponError] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [placing, setPlacing] = useState(false);
@@ -42,7 +41,6 @@ export default function Checkout() {
     Promise.all([
       api.get("/api/users/me/addresses"),
       api.get("/api/orders/meta/payment-methods"),
-      loadServerCart(),
     ])
       .then(([addressData, methodData]) => {
         if (!active) return;
@@ -68,26 +66,11 @@ export default function Checkout() {
     return restaurant.deliveryFee;
   }, [restaurant, deliveryMethod]);
 
-  const discount = coupon?.discount || 0;
-  const total = Math.max(0, (cart.subtotal || 0) - discount + deliveryFee);
+  const total = Math.max(0, (cart.subtotal || 0) + deliveryFee);
 
   const distinctRestaurants = new Set(
     (cart.items || []).map((line) => line.menuItem?.restaurantId).filter(Boolean)
   );
-
-  async function applyCoupon() {
-    setCouponError("");
-    setCoupon(null);
-    if (!couponCode.trim()) return;
-    try {
-      const data = await api.post("/api/orders/meta/validate-coupon", {
-        code: couponCode.trim(),
-      });
-      setCoupon(data);
-    } catch (err) {
-      setCouponError(err.message);
-    }
-  }
 
   async function saveAddress(event) {
     event.preventDefault();
@@ -133,7 +116,6 @@ export default function Checkout() {
               deliveryAddress: [addressForm.line1, addressForm.area].filter(Boolean).join(", "),
               city: addressForm.city,
             }),
-        ...(coupon ? { couponCode: coupon.code } : {}),
       };
 
       const data = await api.post("/api/orders", payload);
@@ -154,8 +136,8 @@ export default function Checkout() {
         <div className="empty-state">
           <h3>Your cart is empty</h3>
           <p>Add a few dishes before checking out.</p>
-          <Link to="/restaurants" className="btn btn-primary">
-            Browse restaurants
+          <Link to="/" className="btn btn-primary">
+            Browse menu
           </Link>
         </div>
       </div>
@@ -375,29 +357,6 @@ export default function Checkout() {
               ))}
             </ul>
 
-            <div className="coupon-box">
-              <label htmlFor="coupon">
-                <Tag size={14} /> Coupon code
-              </label>
-              <div>
-                <input
-                  id="coupon"
-                  value={couponCode}
-                  onChange={(event) => setCouponCode(event.target.value.toUpperCase())}
-                  placeholder="WELCOME10"
-                />
-                <button type="button" className="btn btn-ghost btn-sm" onClick={applyCoupon}>
-                  Apply
-                </button>
-              </div>
-              {coupon ? (
-                <p className="form-success">
-                  {coupon.code}: {coupon.description} (−{money(coupon.discount)})
-                </p>
-              ) : null}
-              {couponError ? <p className="form-error">{couponError}</p> : null}
-            </div>
-
             <div className="totals">
               <div className="summary-row">
                 <span>Subtotal</span>
@@ -407,12 +366,6 @@ export default function Checkout() {
                 <span>Delivery</span>
                 <strong>{deliveryFee ? money(deliveryFee) : "Free"}</strong>
               </div>
-              {discount ? (
-                <div className="summary-row discount">
-                  <span>Discount</span>
-                  <strong>− {money(discount)}</strong>
-                </div>
-              ) : null}
               <div className="summary-row total">
                 <span>Total</span>
                 <strong>{money(total)}</strong>

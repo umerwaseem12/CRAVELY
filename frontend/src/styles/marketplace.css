@@ -440,7 +440,13 @@
   justify-content: center;
 }
 
-/* Hero burger video - full frame, no zoom/crop; soft edges so it blends in instead of looking like a box */
+/* LOCKED - USER APPROVED VIDEO STYLING. Do not change without asking the user.
+   User's rule: both videos (hero + about) must keep this exact soft oval mask,
+   screen blend and no filter. Saved copy: see "LOCKED VIDEO STYLING" comment in
+   frontend/src/App.css.
+
+   Hero burger video - full frame; the dark video background is crushed to black
+   so the screen blend makes it disappear into the section (no oval, no box). */
 .hero-burger-video {
   display: block;
   width: 100%;
@@ -449,11 +455,10 @@
   object-position: 50% 50%;
   mix-blend-mode: screen;
   pointer-events: none;
-  filter: brightness(0.7) contrast(1.4);
-  -webkit-clip-path: ellipse(46% 50% at 50% 50%);
-  clip-path: ellipse(46% 50% at 50% 50%);
-  -webkit-mask-image: radial-gradient(ellipse 58% 62% at 50% 50%, #000 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 58% 62% at 50% 50%, #000 40%, transparent 100%);
+  /* Soft fade on the outer edges so the video frame blends into the black
+     background and only the burger shows. */
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 50% 52%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 76% at 50% 52%, #000 58%, transparent 100%);
 }
 
 .hero-tag {
@@ -546,6 +551,10 @@
   border-radius: var(--crv-radius);
   padding: 28px;
   color: var(--crv-orange);
+}
+
+.how-grid.home-how-grid article {
+  border-color: var(--crv-orange);
 }
 
 .how-grid h3 {
@@ -2125,13 +2134,69 @@
 }
 
 .stat-card {
+  position: relative;
   background: var(--crv-surface);
   border: 1px solid var(--crv-border);
   border-radius: var(--crv-radius);
-  padding: 18px 20px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #ff6b2455;
+  background: linear-gradient(180deg, #1d1d1d, #171717);
+  box-shadow: 0 18px 38px -22px #000000d9, 0 0 0 1px #ff6b241f;
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stat-card .stat-card-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #ff6b2418;
+  border: 1px solid #ff6b2433;
+  color: var(--crv-orange);
+  font-size: initial;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.stat-card .stat-card-icon svg {
+  display: block;
+}
+
+.stat-card:hover .stat-card-icon {
+  background: var(--crv-orange);
+  border-color: var(--crv-orange);
+  color: #fff;
+  transform: scale(1.06) rotate(-4deg);
+}
+
+.stat-card.is-warning .stat-card-icon {
+  background: #ffc15b1a;
+  border-color: #ffc15b33;
+  color: var(--crv-amber);
+}
+
+.stat-card.is-warning:hover .stat-card-icon {
+  background: var(--crv-amber);
+  border-color: var(--crv-amber);
+  color: #101010;
 }
 
 .stat-card span {
@@ -2905,4 +2970,409 @@
 
 .google-error {
   margin: 0;
+}
+
+/* ------------------------------ admin portal ----------------------------- */
+
+.admin-portal {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  min-height: 100vh;
+  background:
+    radial-gradient(1000px 500px at 85% -10%, #ff6b2412, transparent 60%),
+    #0c0c0c;
+  color: #fff;
+}
+
+/* Admin portal uses the normal mouse pointer (no custom pizza cursor here). */
+.admin-portal,
+.admin-portal * {
+  cursor: auto !important;
+}
+
+.admin-portal a,
+.admin-portal button,
+.admin-portal select,
+.admin-portal [role="button"],
+.admin-portal label.switch {
+  cursor: pointer !important;
+}
+
+.admin-portal button:disabled {
+  cursor: not-allowed !important;
+}
+
+.admin-portal input,
+.admin-portal textarea {
+  cursor: text !important;
+}
+
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 26px 18px 22px;
+  background: #111111;
+  border-right: 1px solid var(--crv-border);
+  overflow-y: auto;
+  z-index: 60;
+}
+
+.admin-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.admin-brand .logo {
+  font-size: 30px;
+}
+
+.admin-brand-tag {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #7d7d7d;
+  font-weight: 700;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-nav-label {
+  padding: 0 12px 8px;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #6a6a6a;
+  font-weight: 800;
+}
+
+.admin-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #a3a3a3;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.admin-nav-item:hover {
+  background: #ffffff0a;
+  color: #fff;
+}
+
+.admin-nav-item.is-active {
+  background: linear-gradient(90deg, #ff6b2426, #ff6b2408);
+  color: #fff;
+}
+
+.admin-nav-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--crv-orange);
+}
+
+.admin-nav-item.is-active svg {
+  color: var(--crv-orange);
+}
+
+.admin-sidebar-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--crv-border);
+  padding-top: 14px;
+}
+
+.admin-side-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #9a9a9a;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.admin-side-link:hover {
+  background: #ffffff0a;
+  color: #fff;
+}
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffff08;
+  border: 1px solid var(--crv-border);
+}
+
+.admin-user .avatar {
+  flex: 0 0 auto;
+}
+
+.admin-user > div {
+  min-width: 0;
+}
+
+.admin-user strong {
+  display: block;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-user div span {
+  display: block;
+  font-size: 10px;
+  color: #8a8a8a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 32px;
+  background: #0c0c0ce6;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--crv-border);
+}
+
+.admin-topbar-title h1 {
+  margin: 0;
+  font-family: var(--crv-font-display);
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-topbar-title p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #8a8a8a;
+}
+
+.admin-topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-menu-btn {
+  display: none;
+}
+
+.admin-content {
+  padding: 26px 32px 48px;
+}
+
+.admin-stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.admin-overview .stat-grid,
+.admin-overview .split-panels,
+.admin-overview .panel {
+  margin-bottom: 0;
+}
+
+.admin-overview .panel {
+  padding: 26px 28px;
+  border-color: #ff6b2480;
+  box-shadow: 0 0 0 1px #ff6b2414, 0 18px 40px -30px #ff6b2455;
+}
+
+.admin-overview .stat-grid {
+  gap: 18px;
+}
+
+.admin-overview .split-panels {
+  gap: 24px;
+}
+
+.admin-toast {
+  z-index: 70;
+}
+
+@media (max-width: 1024px) {
+  .admin-portal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 270px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 20px 0 60px #00000080;
+  }
+
+  .admin-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .admin-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    border-radius: 10px;
+    border: 1px solid var(--crv-border);
+    background: #161616;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .admin-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    border: 0;
+    background: #000000a6;
+    cursor: pointer;
+  }
+
+  .admin-topbar {
+    padding: 14px 18px;
+  }
+
+  .admin-content {
+    padding: 18px 18px 40px;
+  }
+
+  .admin-store-link {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-topbar-title h1 {
+    font-size: 24px;
+  }
+
+  .admin-topbar-actions .badge {
+    display: none;
+  }
+
+  .admin-content .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.message-list {
+  display: grid;
+  gap: 16px;
+}
+
+.message-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.message-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.message-card-email {
+  display: block;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.message-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.message-card-body {
+  white-space: pre-wrap;
+  margin: 8px 0 12px;
+}
+
+.message-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.message-reply-input {
+  width: 100%;
+  resize: vertical;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.2);
+  color: inherit;
+  font: inherit;
+}
+
+.muted {
+  opacity: 0.6;
 }

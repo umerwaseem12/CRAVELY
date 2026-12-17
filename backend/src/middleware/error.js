@@ -67,6 +67,5 @@ export function errorHandler(error, req, res, next) {
     success: false,
     message,
     ...(details ? { details } : {}),
-    ...(env.isProduction ? {} : { debug: error.message }),
   });
 }

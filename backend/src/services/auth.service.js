@@ -1,9 +1,10 @@
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import { prisma } from "../lib/prisma.js";
 import { env } from "../config/env.js";
 import { ApiError } from "../utils/ApiError.js";
 import { comparePassword, hashPassword } from "../utils/password.js";
 import { signAccessToken } from "../utils/jwt.js";
+import { assertRealEmail, sendOtpEmail } from "../utils/email.js";
 
 const publicUser = {
   id: true,
@@ -15,20 +16,143 @@ const publicUser = {
   createdAt: true,
 };
 
+const OTP_TTL_MS = 10 * 60 * 1000;
+const OTP_RESEND_COOLDOWN_MS = 60 * 1000;
+const OTP_MAX_ATTEMPTS = 5;
+
+function generateOtp() {
+  return String(randomInt(100000, 1000000));
+}
+
+/**
+ * Step 1 of signup: validate the email and send a 6-digit code. The account is
+ * only created in verifyEmailOtp after the user enters the code.
+ */
 export async function register({ name, email, password, phone }) {
-  const existing = await prisma.user.findUnique({ where: { email }, select: { id: true } });
+  const cleanEmail = await assertRealEmail(email);
+  const existing = await prisma.user.findUnique({ where: { email: cleanEmail }, select: { id: true } });
   if (existing) throw ApiError.conflict("An account with this email already exists");
+
+  const recent = await prisma.emailOtp.findFirst({
+    where: { email: cleanEmail },
+    orderBy: { createdAt: "desc" },
+  });
+  if (recent && Date.now() - recent.createdAt.getTime() < OTP_RESEND_COOLDOWN_MS) {
+    throw ApiError.badRequest("Please wait a minute before requesting a new code.");
+  }
+
+  const code = generateOtp();
+  const data = {
+    email: cleanEmail,
+    codeHash: await hashPassword(code),
+    name,
+    phone: phone || null,
+    passwordHash: await hashPassword(password),
+    attempts: 0,
+    expiresAt: new Date(Date.now() + OTP_TTL_MS),
+    createdAt: new Date(),
+  };
+
+  const record = recent
+    ? await prisma.emailOtp.update({
+        where: { id: recent.id },
+        data,
+      })
+    : await prisma.emailOtp.create({ data });
+
+  let delivery;
+  try {
+    delivery = await sendOtpEmail(cleanEmail, code);
+  } catch (error) {
+    await prisma.emailOtp.delete({ where: { id: record.id } }).catch(() => {});
+    throw error;
+  }
+
+  return {
+    requiresOtp: true,
+    email: cleanEmail,
+    message: "Verification code sent to your email",
+    ...(delivery?.devCode ? { devCode: delivery.devCode } : {}),
+  };
+}
+
+export async function resendOtp({ email }) {
+  const cleanEmail = String(email || "").trim().toLowerCase();
+  const existing = await prisma.user.findUnique({ where: { email: cleanEmail }, select: { id: true } });
+  if (existing) throw ApiError.conflict("An account with this email already exists");
+
+  const record = await prisma.emailOtp.findFirst({
+    where: { email: cleanEmail },
+    orderBy: { createdAt: "desc" },
+  });
+  if (!record) throw ApiError.badRequest("Start signup again to get a new code.");
+  if (Date.now() - record.createdAt.getTime() < OTP_RESEND_COOLDOWN_MS) {
+    throw ApiError.badRequest("Please wait a minute before requesting a new code.");
+  }
+
+  const code = generateOtp();
+
+  // Send first so a delivery failure does not burn the resend cooldown.
+  const delivery = await sendOtpEmail(cleanEmail, code);
+
+  await prisma.emailOtp.update({
+    where: { id: record.id },
+    data: {
+      codeHash: await hashPassword(code),
+      attempts: 0,
+      expiresAt: new Date(Date.now() + OTP_TTL_MS),
+      createdAt: new Date(),
+    },
+  });
+
+  return {
+    requiresOtp: true,
+    email: cleanEmail,
+    message: "Verification code sent again",
+    ...(delivery?.devCode ? { devCode: delivery.devCode } : {}),
+  };
+}
+
+export async function verifyEmailOtp({ email, code }) {
+  const cleanEmail = String(email || "").trim().toLowerCase();
+  const record = await prisma.emailOtp.findFirst({
+    where: { email: cleanEmail },
+    orderBy: { createdAt: "desc" },
+  });
+  if (!record) throw ApiError.badRequest("Request a verification code first.");
+  if (record.expiresAt.getTime() < Date.now()) {
+    throw ApiError.badRequest("Code expired. Request a new code.");
+  }
+  if (record.attempts >= OTP_MAX_ATTEMPTS) {
+    throw ApiError.badRequest("Too many wrong attempts. Request a new code.");
+  }
+
+  const valid = await comparePassword(String(code || ""), record.codeHash);
+  if (!valid) {
+    await prisma.emailOtp.update({
+      where: { id: record.id },
+      data: { attempts: { increment: 1 } },
+    });
+    throw ApiError.badRequest("Incorrect verification code. Try again.");
+  }
+
+  const existing = await prisma.user.findUnique({ where: { email: cleanEmail }, select: { id: true } });
+  if (existing) {
+    await prisma.emailOtp.deleteMany({ where: { email: cleanEmail } });
+    throw ApiError.conflict("An account with this email already exists");
+  }
 
   const user = await prisma.user.create({
     data: {
-      name,
-      email,
-      phone,
-      password: await hashPassword(password),
+      name: record.name,
+      email: cleanEmail,
+      phone: record.phone || undefined,
+      password: record.passwordHash,
       role: "CUSTOMER",
     },
     select: publicUser,
   });
+  await prisma.emailOtp.deleteMany({ where: { email: cleanEmail } });
 
   return { user, token: signAccessToken(user) };
 }

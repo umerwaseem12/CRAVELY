@@ -1,10 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 import GoogleAuthButton from "../components/GoogleAuthButton";
+import { useSeo } from "../lib/seo";
 
 export default function Login() {
+  useSeo({ title: "Sign In", path: "/login", noindex: true });
   const { login } = useAuth();
+  const { syncAfterLogin } = useCart();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = params.get("next") || "/";
@@ -16,7 +20,7 @@ export default function Login() {
     if (next !== "/") navigate(next, { replace: true });
     else if (user.role === "ADMIN") navigate("/admin", { replace: true });
     else if (user.role === "RESTAURANT_OWNER") navigate("/owner", { replace: true });
-    else navigate("/restaurants", { replace: true });
+    else navigate("/", { replace: true });
   }
 
   async function submit(event) {
@@ -25,9 +29,11 @@ export default function Login() {
     setSubmitting(true);
     try {
       const user = await login(form.email.trim(), form.password);
+      await syncAfterLogin(user);
       goAfterLogin(user);
     } catch (err) {
-      setError(err.message);
+      const detail = Array.isArray(err.details) ? err.details[0]?.message : null;
+      setError(detail || err.message);
     } finally {
       setSubmitting(false);
     }
@@ -70,7 +76,12 @@ export default function Login() {
         </form>
 
         <div className="auth-divider"><span>or</span></div>
-        <GoogleAuthButton onSuccess={goAfterLogin} />
+        <GoogleAuthButton
+          onSuccess={async (user) => {
+            await syncAfterLogin(user);
+            goAfterLogin(user);
+          }}
+        />
 
         <p className="auth-switch">
           New to CRAVELY? <Link to="/register">Create an account</Link>

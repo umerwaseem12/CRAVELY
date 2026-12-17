@@ -134,6 +134,12 @@ export async function updateUser(actor, userId, data) {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) throw ApiError.notFound("User not found");
 
+  // Admin accounts cannot be changed from this endpoint, so one admin cannot
+  // demote, suspend or overwrite another admin.
+  if (user.role === "ADMIN") {
+    throw ApiError.badRequest("Admin accounts cannot be modified here");
+  }
+
   const updated = await prisma.user.update({
     where: { id: userId },
     data,

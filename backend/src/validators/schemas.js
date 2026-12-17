@@ -24,6 +24,15 @@ export const registerSchema = z.object({
   phone: phone.optional(),
 });
 
+export const verifyOtpSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Enter a valid email"),
+  code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit verification code"),
+});
+
+export const resendOtpSchema = z.object({
+  email: z.string().trim().toLowerCase().email("Enter a valid email"),
+});
+
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email("Enter a valid email"),
   password: z.string().min(1, "Password is required"),
@@ -239,4 +248,30 @@ export const couponSchema = z.object({
   isActive: z.boolean().optional(),
 });
 
-export const settingsSchema = z.record(z.string(), z.unknown());
+export const settingsSchema = z
+  .object({
+    platformCommissionPercent: z.coerce.number().min(0).max(100).optional(),
+    supportPhone: z.string().trim().max(30).optional(),
+    supportEmail: z
+      .string()
+      .trim()
+      .max(150)
+      .refine((value) => value === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), {
+        message: "Enter a valid support email",
+      })
+      .optional(),
+  })
+  .strict()
+  .refine((value) => Object.keys(value).length > 0, {
+    message: "Provide at least one setting",
+  });
+
+export const contactMessageSchema = z.object({
+  name: z.string().trim().min(1).max(100),
+  email: z.string().trim().email().max(150),
+  message: z.string().trim().min(1).max(2000),
+});
+
+export const contactReplySchema = z.object({
+  reply: z.string().trim().min(1, "Reply is required").max(2000),
+});

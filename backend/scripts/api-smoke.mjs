@@ -310,7 +310,7 @@ async function main() {
   } else {
     const adminLogin = await api("/api/auth/login", {
       method: "POST",
-      body: { email: "admin@cravely.pk", password: adminPassword },
+      body: { email: "umer.waseem15483@gmail.com", password: adminPassword },
     });
     const adminToken = adminLogin.data?.token;
     check("admin login", adminLogin.status === 200 && Boolean(adminToken), adminLogin.status);

@@ -2,8 +2,8 @@ import app from "./app.js";
 import { env } from "./config/env.js";
 import { prisma } from "./lib/prisma.js";
 
-const server = app.listen(env.port, "0.0.0.0", () => {
-  console.log(`CRAVELY API listening on port ${env.port} (${env.nodeEnv})`);
+const server = app.listen(env.port, env.host, () => {
+  console.log(`CRAVELY API listening on ${env.host}:${env.port} (${env.nodeEnv})`);
 });
 
 async function shutdown(signal) {

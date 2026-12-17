@@ -12,7 +12,6 @@ html {
 }
 
 body {
-  cursor: none;
   width: 100%;
   min-width: 320px;
   min-height: 100vh;
@@ -23,34 +22,16 @@ body {
   background: #101010;
 }
 
-* {
-  cursor: none !important;
+a,
+button,
+select,
+summary,
+[role="button"] {
+  cursor: pointer;
 }
 
-.cravely-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 30px;
-  height: 30px;
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-}
-
-.cravely-cursor img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  user-select: none;
-}
-
-input, textarea {
-  cursor: text !important;
-}
-
-input, textarea {
+input,
+textarea {
   cursor: text !important;
 }
 
@@ -69,4 +50,98 @@ textarea {
 
 img {
   max-width: 100%;
+}
+
+/* ------------------------------ smoothness ------------------------------- */
+
+html {
+  scroll-padding-top: 90px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-x: none;
+}
+
+/* Slim, branded scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a #141414;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 999px;
+  border: 2px solid #141414;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6b24;
+}
+
+/* Buttery hover/press feedback for every interactive element */
+a,
+button,
+[role="button"],
+select,
+summary,
+input,
+textarea,
+label.switch {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity, filter;
+  transition-duration: 0.25s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Press feedback only for inline buttons. Fixed elements such as the cart bar
+   or the admin overlay keep their own transform, so they are not included. */
+.btn:active,
+.primary-btn:active,
+.hero-pill:active,
+.category-card:active {
+  transform: scale(0.97);
+}
+
+/* Soft page enter. Opacity only, so fixed and sticky children keep working:
+   a transform on .app-main would become their containing block. */
+@keyframes crvPageIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.app-main {
+  animation: crvPageIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

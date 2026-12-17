@@ -20,6 +20,24 @@ export const apiLimiter = rateLimit({
 /** Login / register brute-force protection. */
 export const authLimiter = rateLimit(jsonLimit("Too many attempts. Try again in 15 minutes."));
 
+/** Public contact form protection against spam. */
+export const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { success: false, message: "Too many messages. Please try again later." },
+});
+
+/** AI chat protection against abuse and cost spikes. */
+export const chatLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 20,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { success: false, message: "Too many chat messages. Please slow down." },
+});
+
 /** Write-heavy endpoints (reviews, favourites, orders). */
 export const writeLimiter = rateLimit({
   windowMs: 60 * 1000,
