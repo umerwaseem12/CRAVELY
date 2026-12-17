@@ -15,7 +15,7 @@ backend/
   prisma/
     schema.prisma            # full marketplace schema (money = DECIMAL)
     migrations/              # init + additive marketplace expansion
-    seed.js                  # idempotent demo data (safe to re-run)
+    seed.js                  # seeds CRAVELY Kitchen menu (idempotent)
   src/
     app.js                   # express app: helmet, cors, rate limit, routes
     server.js                # bootstrap + graceful shutdown
@@ -27,7 +27,7 @@ backend/
     routes/                  # REST routers
     validators/schemas.js    # all Zod schemas
     utils/                   # API errors, JWT, money serialisers, access control
-  scripts/api-smoke.mjs      # end-to-end API smoke test (52 checks)
+  scripts/api-smoke.mjs      # end-to-end API smoke test
 
 frontend/
   src/
@@ -49,7 +49,7 @@ npm install
 cp .env.example .env        # then set DATABASE_URL + JWT_SECRET
 npx prisma generate
 npx prisma migrate deploy   # applies ALL migrations, never resets data
-npm run seed                # optional demo data (idempotent)
+npm run seed                # optional CRAVELY Kitchen menu seed (idempotent)
 npm run dev                 # http://localhost:5000
 ```
 
@@ -98,13 +98,12 @@ npx prisma migrate deploy
 
 Do **not** run `prisma migrate reset` on a database that holds real data.
 
-## 4. Demo accounts (seed only)
+## 4. Demo accounts (CRAVELY Kitchen)
 
 | Role | Email | Password |
 | --- | --- | --- |
 | Admin | `admin@cravely.pk` | `Admin@12345` |
-| Owner (Pizza Roma + Karachi Broast) | `owner@romapizza.pk` | `Owner@12345` |
-| Owner (Burger Lab) | `owner@burgerlab.pk` | `Owner@12345` |
+| Owner (CRAVELY Kitchen) | `owner@cravely.pk` | `Owner@12345` |
 | Customer | `customer@cravely.pk` | `Customer@12345` |
 
 Change or delete these before a public launch.
@@ -144,9 +143,9 @@ npm run dev            # API on :5000
 node scripts/api-smoke.mjs
 ```
 
-The smoke test covers public browsing, auth (incl. wrong password + validation), cart pricing
-with add-ons, cross-restaurant cart blocking, checkout totals/coupon math, payment refusal,
-owner order transitions, cross-tenant protection, reviews, favourites, admin stats and CORS.
+The smoke test covers public browsing for CRAVELY Kitchen, auth (incl. wrong password +
+validation), cart pricing with add-ons, checkout totals, invalid coupon rejection, payment
+refusal, owner order transitions, reviews, favourites, admin stats and CORS.
 Pass `API_URL` to point at another instance.
 
 ## 8. Deployment
@@ -186,7 +185,7 @@ Use a managed Postgres (Neon, Supabase, Railway, Render). Copy its connection st
 ### 8.4 Post-deploy checklist
 
 - `GET /api/health` returns 200
-- home page shows seeded restaurants (not "No restaurants available")
+- home page shows CRAVELY Kitchen (not "No restaurants available")
 - register → add to cart → checkout → order appears in PostgreSQL
 - owner account sees only its own orders; admin account sees platform stats
 - browser console has no CORS or 401 loops

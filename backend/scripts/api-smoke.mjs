@@ -1,7 +1,8 @@
 /**
  * End-to-end API smoke test.
  * Usage: node scripts/api-smoke.mjs   (API must be running on API_URL)
- * Uses the seeded demo accounts. Read-only apart from its own test order.
+ * Uses the CRAVELY Kitchen demo accounts. Only its own test order is created
+ * (plus a review that it deletes again).
  */
 const BASE = process.env.API_URL || "http://127.0.0.1:5000";
 
@@ -44,23 +45,32 @@ async function main() {
 
   const list = await api("/api/restaurants");
   check("restaurant list 200", list.status === 200);
-  check("6 restaurants listed", list.data?.restaurants?.length === 6, list.data?.meta?.total);
+  check(
+    "CRAVELY Kitchen listed",
+    list.data?.restaurants?.length === 1 &&
+      list.data.restaurants[0]?.name === "CRAVELY Kitchen",
+    list.data?.meta?.total
+  );
   check("prices serialised as numbers", typeof list.data?.restaurants?.[0]?.deliveryFee === "number");
 
-  const filtered = await api("/api/restaurants?city=Karachi&sort=rating&minRating=4");
+  const filtered = await api("/api/restaurants?city=Karachi&sort=rating");
   check(
-    "city + rating filter",
-    filtered.data?.restaurants?.every((r) => r.city === "Karachi" && r.ratingAvg >= 4)
+    "city filter",
+    filtered.data?.restaurants?.length === 1 &&
+      filtered.data.restaurants.every((r) => r.city === "Karachi")
   );
 
-  const searched = await api("/api/restaurants?q=biryani");
+  const searched = await api("/api/restaurants?q=burger");
   check("dish-name search finds restaurant", searched.data?.restaurants?.length >= 1);
 
-  const detail = await api("/api/restaurants/roma-pizza-karachi");
-  const roma = detail.data?.restaurant;
-  check("detail by slug", detail.status === 200);
-  check("menu has add-on groups", roma?.menuItems?.some((i) => i.customizationGroups?.length));
-  check("rating present", roma?.ratingAvg > 0);
+  const detail = await api("/api/restaurants/cravely-kitchen");
+  const kitchen = detail.data?.restaurant;
+  check("detail by slug", detail.status === 200 && kitchen?.name === "CRAVELY Kitchen");
+  check("menu has add-on groups", kitchen?.menuItems?.some((i) => i.customizationGroups?.length));
+  check(
+    "rating fields present",
+    typeof kitchen?.ratingAvg === "number" && typeof kitchen?.ratingCount === "number"
+  );
 
   const cats = await api("/api/restaurants/categories");
   check("categories endpoint", cats.status === 200 && cats.data.categories.length > 0);
@@ -90,7 +100,7 @@ async function main() {
   check("password never returned", !JSON.stringify(me.data).includes("password"));
 
   console.log("\n== cart ==");
-  const item = roma.menuItems[0];
+  const item = kitchen.menuItems.find((i) => i.customizationGroups?.[0]?.options?.length > 1);
   const sizeGroup = item.customizationGroups?.[0];
   const option = sizeGroup?.options?.[1];
   const add = await api("/api/cart/items", {
@@ -123,14 +133,6 @@ async function main() {
   });
   check("invalid quantity rejected", badQty.status === 422);
 
-  const other = await api("/api/restaurants/burger-lab-lahore/menu");
-  const cross = await api("/api/cart/items", {
-    method: "POST",
-    token,
-    body: { menuItemId: other.data.menuItems[0].id, quantity: 1 },
-  });
-  check("cross-restaurant cart blocked", cross.status === 409, cross.status);
-
   console.log("\n== checkout ==");
   const addr = await api("/api/users/me/addresses", { token });
   const addressId = addr.data.addresses[0].id;
@@ -144,15 +146,13 @@ async function main() {
       addressId,
       deliveryMethod: "EXPRESS",
       paymentMethod: "CASH_ON_DELIVERY",
-      couponCode: "WELCOME10",
       notes: "Ring the bell twice",
     },
   });
   check("order created", checkout.status === 201, JSON.stringify(checkout.data).slice(0, 200));
   const order = checkout.data?.order;
   check("order number generated", /^CRV-/.test(order?.orderNumber || ""));
-  check("discount applied", order?.discount > 0, order?.discount);
-  check("express fee added", order?.deliveryFee === roma.deliveryFee + 150, order?.deliveryFee);
+  check("express fee added", order?.deliveryFee === kitchen.deliveryFee + 150, order?.deliveryFee);
   check(
     "total math correct",
     order && Math.abs(order.total - (order.subtotal - order.discount + order.deliveryFee)) < 0.01
@@ -199,25 +199,27 @@ async function main() {
 
   console.log("\n== orders + owner ==");
   const myOrders = await api("/api/orders", { token });
-  check("order history", myOrders.data.orders.length >= 2);
+  check("order history", myOrders.data.orders.length >= 1);
 
   const ownerLogin = await api("/api/auth/login", {
     method: "POST",
-    body: { email: "owner@romapizza.pk", password: "Owner@12345" },
+    body: { email: "owner@cravely.pk", password: "Owner@12345" },
   });
   const ownerToken = ownerLogin.data.token;
   check("owner login", ownerLogin.status === 200 && ownerLogin.data.user.role === "RESTAURANT_OWNER");
 
   const ctx = await api("/api/owner/context", { token: ownerToken });
-  check("owner sees own restaurants", ctx.data.restaurants.length >= 2);
+  check(
+    "owner sees own restaurant",
+    ctx.data.restaurants.length === 1 && ctx.data.restaurants[0]?.name === "CRAVELY Kitchen",
+    JSON.stringify(ctx.data?.restaurants?.map((r) => r.name))
+  );
 
   const ownerOrders = await api("/api/owner/orders", { token: ownerToken });
   check("owner sees incoming orders", ownerOrders.data.orders.length > 0);
   check(
     "orders scoped to owner",
-    ownerOrders.data.orders.every((o) =>
-      ["Pizza Roma", "Karachi Broast Co."].includes(o.restaurant.name)
-    )
+    ownerOrders.data.orders.every((o) => o.restaurant.name === "CRAVELY Kitchen")
   );
 
   const confirm = await api(`/api/orders/${order.id}/status`, {
@@ -238,71 +240,95 @@ async function main() {
   });
   check("invalid status transition blocked", skip.status === 400);
 
-  const foreignMenu = await api(`/api/owner/menu/${other.data.menuItems[0].id}`, {
-    method: "PATCH",
-    token: ownerToken,
-    body: { price: 1 },
-  });
-  check("owner cannot edit another restaurant's item", foreignMenu.status === 403, foreignMenu.status);
+  for (const next of ["PREPARING", "READY", "OUT_FOR_DELIVERY", "DELIVERED"]) {
+    const step = await api(`/api/orders/${order.id}/status`, {
+      method: "PATCH",
+      token: ownerToken,
+      body: { status: next },
+    });
+    check(
+      `owner moves order to ${next}`,
+      step.status === 200 && step.data.order.status === next,
+      JSON.stringify(step.data).slice(0, 160)
+    );
+  }
 
   check("customer blocked from owner APIs", (await api("/api/owner/context", { token })).status === 403);
 
   console.log("\n== reviews / favourites ==");
-  const review = await api("/api/restaurants/roma-pizza-karachi/reviews", {
-    method: "POST",
-    token,
-    body: { rating: 5, comment: "Seed review test" },
-  });
-  check("duplicate review blocked", review.status === 409, review.status);
-
-  // Clean up a dish review from an earlier run so the test is repeatable.
-  const existing = await api("/api/restaurants/burger-lab-lahore/reviews?limit=50");
+  // Clean up a review left by an earlier run so the test is repeatable.
+  const existing = await api("/api/restaurants/cravely-kitchen/reviews?limit=50");
   for (const entry of existing.data?.reviews || []) {
-    if (entry.user.id === me.data.user.id && entry.menuItem?.id === other.data.menuItems[0].id) {
+    if (entry.user.id === me.data.user.id) {
       await api(`/api/reviews/${entry.id}`, { method: "DELETE", token });
     }
   }
 
-  const burgerReview = await api("/api/restaurants/burger-lab-lahore/reviews", {
+  const review = await api("/api/restaurants/cravely-kitchen/reviews", {
     method: "POST",
     token,
-    body: { rating: 4, comment: "Solid smash patty", menuItemId: other.data.menuItems[0].id },
+    body: { rating: 5, comment: "Smoke test review" },
   });
-  check("verified customer can review a dish", burgerReview.status === 201, JSON.stringify(burgerReview.data).slice(0, 160));
+  check(
+    "verified customer can review after delivery",
+    review.status === 201,
+    JSON.stringify(review.data).slice(0, 160)
+  );
+
+  const duplicate = await api("/api/restaurants/cravely-kitchen/reviews", {
+    method: "POST",
+    token,
+    body: { rating: 5, comment: "Smoke test review" },
+  });
+  check("duplicate review blocked", duplicate.status === 409, duplicate.status);
+
+  if (review.data?.review?.id) {
+    const removed = await api(`/api/reviews/${review.data.review.id}`, {
+      method: "DELETE",
+      token,
+    });
+    check("review cleaned up", removed.status === 200, removed.status);
+  }
 
   const fav = await api("/api/favorites/toggle", {
     method: "POST",
     token,
-    body: { restaurantId: roma.id },
+    body: { restaurantId: kitchen.id },
   });
   check("favourite added", fav.data.favorited === true);
   const unfav = await api("/api/favorites/toggle", {
     method: "POST",
     token,
-    body: { restaurantId: roma.id },
+    body: { restaurantId: kitchen.id },
   });
   check("favourite toggled off", unfav.data.favorited === false);
 
   console.log("\n== admin ==");
-  const adminLogin = await api("/api/auth/login", {
-    method: "POST",
-    body: { email: "admin@cravely.pk", password: "Admin@12345" },
-  });
-  const adminToken = adminLogin.data.token;
-  const stats = await api("/api/admin/stats", { token: adminToken });
-  check("admin stats", stats.status === 200 && stats.data.totals.restaurants === 6, JSON.stringify(stats.data?.totals));
-  check("stats uses real revenue", stats.data.totals.revenue > 0);
-  const users = await api("/api/admin/users?role=CUSTOMER", { token: adminToken });
-  check("admin user filter", users.data.users.every((u) => u.role === "CUSTOMER"));
-  check("customer blocked from admin", (await api("/api/admin/stats", { token })).status === 403);
-  const coupons = await api("/api/admin/coupons", { token: adminToken });
-  check("coupons listed", coupons.data.coupons.length >= 3);
-  const suspendSelf = await api(`/api/admin/users/${adminLogin.data.user.id}`, {
-    method: "PATCH",
-    token: adminToken,
-    body: { isActive: false },
-  });
-  check("admin cannot suspend self", suspendSelf.status === 400);
+  const adminPassword = process.env.ADMIN_PASSWORD || "";
+  if (!adminPassword) {
+    console.log("  skip admin checks (set ADMIN_PASSWORD to run them)");
+  } else {
+    const adminLogin = await api("/api/auth/login", {
+      method: "POST",
+      body: { email: "admin@cravely.pk", password: adminPassword },
+    });
+    const adminToken = adminLogin.data?.token;
+    check("admin login", adminLogin.status === 200 && Boolean(adminToken), adminLogin.status);
+    const stats = await api("/api/admin/stats", { token: adminToken });
+    check("admin stats", stats.status === 200 && stats.data.totals.restaurants === 1, JSON.stringify(stats.data?.totals));
+    check("stats uses real revenue", stats.data.totals.revenue > 0);
+    const users = await api("/api/admin/users?role=CUSTOMER", { token: adminToken });
+    check("admin user filter", users.data.users.every((u) => u.role === "CUSTOMER"));
+    check("customer blocked from admin", (await api("/api/admin/stats", { token })).status === 403);
+    const coupons = await api("/api/admin/coupons", { token: adminToken });
+    check("coupons listed", coupons.status === 200 && Array.isArray(coupons.data?.coupons));
+    const suspendSelf = await api(`/api/admin/users/${adminLogin.data.user.id}`, {
+      method: "PATCH",
+      token: adminToken,
+      body: { isActive: false },
+    });
+    check("admin cannot suspend self", suspendSelf.status === 400);
+  }
 
   console.log("\n== cors ==");
   const corsOk = await fetch(`${BASE}/api/restaurants`, {

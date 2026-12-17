@@ -1,0 +1,1193 @@
+{
+  "ownerEmail": "owner@cravely.pk",
+  "name": "CRAVELY Kitchen",
+  "slug": "cravely-kitchen",
+  "description": "CRAVELY's own kitchen — burgers, pizza, fried chicken, drinks and desserts. Honest prices, Karachi only.",
+  "image": "/images/products/burger-1.jpg",
+  "coverImage": "/images/products/burger-1.jpg",
+  "address": "Shop 12, Clifton Block 5, Karachi",
+  "city": "Karachi",
+  "area": "Clifton",
+  "phone": "02135800000",
+  "cuisine": "Burgers, Pizza, Fried Chicken, Desserts",
+  "priceRange": "$$",
+  "deliveryFee": 99,
+  "minOrder": 300,
+  "deliveryMinMinutes": 20,
+  "deliveryMaxMinutes": 40,
+  "openingTime": "11:00",
+  "closingTime": "23:30",
+  "categories": [
+    "Burgers",
+    "Pizza",
+    "Fried Chicken",
+    "Cold Drinks",
+    "Desserts"
+  ],
+  "items": [
+    {
+      "name": "8 Piece Broast Bucket",
+      "description": "Eight pieces of pressure-fried chicken with signature spice mix.",
+      "price": 1850,
+      "image": "/images/products/chicken-1.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Fried Chicken",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "name": "Extra dip",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra spicy",
+              "priceDelta": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BBQ Bacon Burger",
+      "description": "Beef patty, smoked beef bacon, BBQ sauce and crispy onion rings.",
+      "price": 1150,
+      "image": "/images/products/burger-4.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Burgers",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra beef patty",
+              "priceDelta": 250
+            },
+            {
+              "name": "Extra beef bacon",
+              "priceDelta": 180
+            },
+            {
+              "name": "Extra BBQ sauce",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra onion rings",
+              "priceDelta": 120
+            },
+            {
+              "name": "Extra cheese",
+              "priceDelta": 120
+            },
+            {
+              "name": "Fried egg",
+              "priceDelta": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BBQ Chicken Pizza",
+      "description": "Smoky BBQ chicken, red onion and mozzarella.",
+      "price": 1290,
+      "image": "/images/products/pizza-4.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Pizza",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 5,
+          "options": [
+            {
+              "name": "Extra BBQ chicken",
+              "priceDelta": 200
+            },
+            {
+              "name": "Extra BBQ sauce",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra mozzarella",
+              "priceDelta": 150
+            },
+            {
+              "name": "Extra red onion",
+              "priceDelta": 60
+            },
+            {
+              "name": "Jalapeños",
+              "priceDelta": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Beef Pepperoni",
+      "description": "Beef pepperoni cups, mozzarella and oregano.",
+      "price": 1350,
+      "image": "/images/products/pizza-3.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Pizza",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra beef pepperoni",
+              "priceDelta": 200
+            },
+            {
+              "name": "Extra mozzarella",
+              "priceDelta": 150
+            },
+            {
+              "name": "Jalapeños",
+              "priceDelta": 80
+            },
+            {
+              "name": "Olives",
+              "priceDelta": 80
+            },
+            {
+              "name": "Extra oregano",
+              "priceDelta": 40
+            },
+            {
+              "name": "Beef bacon",
+              "priceDelta": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Brownie with Ice Cream",
+      "description": "Warm brownie topped with vanilla ice cream.",
+      "price": 490,
+      "image": "/images/products/dessert-7.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Desserts",
+      "customizations": null
+    },
+    {
+      "name": "Chicken Nuggets (8 pcs)",
+      "description": "Eight tender chicken nuggets with BBQ dip.",
+      "price": 550,
+      "image": "/images/products/chicken-7.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Fried Chicken",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "name": "Extra dip",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra spicy",
+              "priceDelta": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chicken Tikka Pizza",
+      "description": "Tandoori chicken tikka, red onion, mozzarella and fresh coriander.",
+      "price": 1250,
+      "image": "/images/products/pizza-1.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Pizza",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 5,
+          "options": [
+            {
+              "name": "Extra chicken tikka",
+              "priceDelta": 200
+            },
+            {
+              "name": "Extra mozzarella",
+              "priceDelta": 150
+            },
+            {
+              "name": "Extra red onion",
+              "priceDelta": 60
+            },
+            {
+              "name": "Jalapeños",
+              "priceDelta": 80
+            },
+            {
+              "name": "Extra coriander",
+              "priceDelta": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chocolate Lava Cake",
+      "description": "Warm lava cake with molten chocolate centre.",
+      "price": 590,
+      "image": "/images/products/dessert-4.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Desserts",
+      "customizations": null
+    },
+    {
+      "name": "Chocolate Mousse",
+      "description": "Light and airy chocolate mousse.",
+      "price": 420,
+      "image": "/images/products/dessert-10.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Desserts",
+      "customizations": null
+    },
+    {
+      "name": "Chocolate Shake",
+      "description": "Rich chocolate milkshake with whipped cream.",
+      "price": 450,
+      "image": "/images/products/drink-9.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Cold Drinks",
+      "customizations": null
+    },
+    {
+      "name": "Classic Smash Burger",
+      "description": "Double beef smash patty, cheddar, pickles, onions and house sauce.",
+      "price": 890,
+      "image": "/images/products/burger-1.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Burgers",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra beef patty",
+              "priceDelta": 250
+            },
+            {
+              "name": "Extra cheddar",
+              "priceDelta": 120
+            },
+            {
+              "name": "Beef bacon",
+              "priceDelta": 180
+            },
+            {
+              "name": "Fried egg",
+              "priceDelta": 90
+            },
+            {
+              "name": "Extra pickles",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra onions",
+              "priceDelta": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Crispy Chicken Burger",
+      "description": "Buttermilk chicken fillet, lettuce, cheese and honey mustard.",
+      "price": 790,
+      "image": "/images/products/burger-5.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Burgers",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra chicken fillet",
+              "priceDelta": 220
+            },
+            {
+              "name": "Extra cheese",
+              "priceDelta": 120
+            },
+            {
+              "name": "Extra lettuce",
+              "priceDelta": 40
+            },
+            {
+              "name": "Extra honey mustard",
+              "priceDelta": 50
+            },
+            {
+              "name": "Fried egg",
+              "priceDelta": 90
+            },
+            {
+              "name": "Jalapeños",
+              "priceDelta": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Crispy Chicken Strips (5 pcs)",
+      "description": "Five golden crispy chicken strips with dip.",
+      "price": 650,
+      "image": "/images/products/chicken-4.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Fried Chicken",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "name": "Extra dip",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra spicy",
+              "priceDelta": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Double Cheese Burger",
+      "description": "Two beef patties, double cheddar and house sauce.",
+      "price": 920,
+      "image": "/images/products/burger-8.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Burgers",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 5,
+          "options": [
+            {
+              "name": "Extra beef patty",
+              "priceDelta": 250
+            },
+            {
+              "name": "Extra cheddar",
+              "priceDelta": 120
+            },
+            {
+              "name": "Beef bacon",
+              "priceDelta": 180
+            },
+            {
+              "name": "Fried egg",
+              "priceDelta": 90
+            },
+            {
+              "name": "Extra house sauce",
+              "priceDelta": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Four Cheese Pizza",
+      "description": "Mozzarella, cheddar, parmesan and gorgonzola.",
+      "price": 1390,
+      "image": "/images/products/pizza-6.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Pizza",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra mozzarella",
+              "priceDelta": 150
+            },
+            {
+              "name": "Extra cheddar",
+              "priceDelta": 120
+            },
+            {
+              "name": "Extra parmesan",
+              "priceDelta": 120
+            },
+            {
+              "name": "Extra gorgonzola",
+              "priceDelta": 130
+            },
+            {
+              "name": "Jalapeños",
+              "priceDelta": 80
+            },
+            {
+              "name": "Olives",
+              "priceDelta": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fresh Lime Soda",
+      "description": "Hand-squeezed lime, soda and a pinch of black salt.",
+      "price": 220,
+      "image": "/images/products/drink-1.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Cold Drinks",
+      "customizations": null
+    },
+    {
+      "name": "Fried Chicken Sandwich",
+      "description": "Crispy chicken fillet sandwich with slaw.",
+      "price": 720,
+      "image": "/images/products/chicken-8.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Fried Chicken",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "name": "Extra dip",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra spicy",
+              "priceDelta": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gulab Jamun (4 pcs)",
+      "description": "Soft gulab jamun in warm sugar syrup.",
+      "price": 290,
+      "image": "/images/products/dessert-8.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Desserts",
+      "customizations": null
+    },
+    {
+      "name": "Hot & Crispy Pieces (4 pcs)",
+      "description": "Four hot and crispy fried chicken pieces.",
+      "price": 890,
+      "image": "/images/products/chicken-5.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Fried Chicken",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "name": "Extra dip",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra spicy",
+              "priceDelta": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ice Cream Sundae",
+      "description": "Vanilla ice cream, chocolate sauce and nuts.",
+      "price": 390,
+      "image": "/images/products/dessert-6.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Desserts",
+      "customizations": null
+    },
+    {
+      "name": "Iced Coffee",
+      "description": "Double shot espresso over ice.",
+      "price": 320,
+      "image": "/images/products/drink-5.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Cold Drinks",
+      "customizations": null
+    },
+    {
+      "name": "Kheer",
+      "description": "Traditional rice pudding with nuts.",
+      "price": 260,
+      "image": "/images/products/dessert-9.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Desserts",
+      "customizations": null
+    },
+    {
+      "name": "Lemon iced Tea",
+      "description": "Chilled lemon iced tea.",
+      "price": 260,
+      "image": "/images/products/drink-10.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Cold Drinks",
+      "customizations": null
+    },
+    {
+      "name": "Lotus Biscoff Brownie",
+      "description": "Fudgy brownie topped with Biscoff spread.",
+      "price": 390,
+      "image": "/images/products/dessert-3.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Desserts",
+      "customizations": null
+    },
+    {
+      "name": "Mango Smoothie",
+      "description": "Fresh mango blended with yoghurt and ice.",
+      "price": 380,
+      "image": "/images/products/drink-4.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Cold Drinks",
+      "customizations": null
+    },
+    {
+      "name": "Margherita Classica",
+      "description": "San Marzano tomato, fior di latte mozzarella and basil.",
+      "price": 1050,
+      "image": "/images/products/pizza-2.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Pizza",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra mozzarella",
+              "priceDelta": 150
+            },
+            {
+              "name": "Extra basil",
+              "priceDelta": 50
+            },
+            {
+              "name": "Extra tomato sauce",
+              "priceDelta": 60
+            },
+            {
+              "name": "Olives",
+              "priceDelta": 80
+            },
+            {
+              "name": "Jalapeños",
+              "priceDelta": 80
+            },
+            {
+              "name": "Mushrooms",
+              "priceDelta": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Meat Lovers Pizza",
+      "description": "Beef, chicken, pepperoni and sausage.",
+      "price": 1490,
+      "image": "/images/products/pizza-8.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Pizza",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra beef",
+              "priceDelta": 200
+            },
+            {
+              "name": "Extra chicken",
+              "priceDelta": 200
+            },
+            {
+              "name": "Extra pepperoni",
+              "priceDelta": 200
+            },
+            {
+              "name": "Extra sausage",
+              "priceDelta": 180
+            },
+            {
+              "name": "Extra mozzarella",
+              "priceDelta": 150
+            },
+            {
+              "name": "Jalapeños",
+              "priceDelta": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mineral Water 500ml",
+      "description": "Chilled bottled water.",
+      "price": 100,
+      "image": "/images/products/drink-8.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Cold Drinks",
+      "customizations": null
+    },
+    {
+      "name": "Mint Margarita",
+      "description": "Refreshing mint and lemon cooler.",
+      "price": 290,
+      "image": "/images/products/drink-7.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Cold Drinks",
+      "customizations": null
+    },
+    {
+      "name": "Molten Chocolate Cake",
+      "description": "Warm chocolate cake with a flowing centre.",
+      "price": 550,
+      "image": "/images/products/dessert-1.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Desserts",
+      "customizations": null
+    },
+    {
+      "name": "Mushroom Swiss Burger",
+      "description": "Beef patty, Swiss cheese and garlic mushrooms on a brioche bun.",
+      "price": 990,
+      "image": "/images/products/burger-7.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Burgers",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 5,
+          "options": [
+            {
+              "name": "Extra beef patty",
+              "priceDelta": 250
+            },
+            {
+              "name": "Extra Swiss cheese",
+              "priceDelta": 130
+            },
+            {
+              "name": "Extra mushrooms",
+              "priceDelta": 100
+            },
+            {
+              "name": "Garlic mayo",
+              "priceDelta": 60
+            },
+            {
+              "name": "Fried egg",
+              "priceDelta": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nashville Hot Chicken Burger",
+      "description": "Buttermilk fried chicken thigh glazed in Nashville hot butter, slaw and pickles.",
+      "price": 940,
+      "image": "/images/products/burger-2.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Burgers",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra chicken patty",
+              "priceDelta": 220
+            },
+            {
+              "name": "Extra slaw",
+              "priceDelta": 80
+            },
+            {
+              "name": "Extra pickles",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra hot sauce",
+              "priceDelta": 50
+            },
+            {
+              "name": "Fried egg",
+              "priceDelta": 90
+            },
+            {
+              "name": "Extra cheese",
+              "priceDelta": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "New York Cheesecake Slice",
+      "description": "Dense baked cheesecake on a butter biscuit base.",
+      "price": 480,
+      "image": "/images/products/dessert-2.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Desserts",
+      "customizations": null
+    },
+    {
+      "name": "Nutella Shake",
+      "description": "Thick Nutella milkshake topped with whipped cream.",
+      "price": 480,
+      "image": "/images/products/drink-2.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Cold Drinks",
+      "customizations": null
+    },
+    {
+      "name": "Pepsi 1.5L",
+      "description": "Chilled 1.5 litre bottle.",
+      "price": 250,
+      "image": "/images/products/drink-3.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Cold Drinks",
+      "customizations": null
+    },
+    {
+      "name": "Popcorn Chicken",
+      "description": "Bite-sized crispy popcorn chicken with sauce.",
+      "price": 490,
+      "image": "/images/products/chicken-6.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Fried Chicken",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "name": "Extra dip",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra spicy",
+              "priceDelta": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Punjabi Smash Burger",
+      "description": "Beef smash, chilli garlic mayo, pickled onions and mint chutney.",
+      "price": 850,
+      "image": "/images/products/burger-6.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Burgers",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra beef patty",
+              "priceDelta": 250
+            },
+            {
+              "name": "Extra chilli garlic mayo",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra pickled onions",
+              "priceDelta": 50
+            },
+            {
+              "name": "Extra mint chutney",
+              "priceDelta": 50
+            },
+            {
+              "name": "Fried egg",
+              "priceDelta": 90
+            },
+            {
+              "name": "Extra cheese",
+              "priceDelta": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Red Velvet Cake Slice",
+      "description": "Moist red velvet with cream cheese frosting.",
+      "price": 450,
+      "image": "/images/products/dessert-5.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Desserts",
+      "customizations": null
+    },
+    {
+      "name": "Spicy Jalapeno Burger",
+      "description": "Beef patty, jalapeños, pepper jack and spicy chipotle sauce.",
+      "price": 950,
+      "image": "/images/products/burger-10.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Burgers",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra beef patty",
+              "priceDelta": 250
+            },
+            {
+              "name": "Extra jalapeños",
+              "priceDelta": 80
+            },
+            {
+              "name": "Extra pepper jack",
+              "priceDelta": 130
+            },
+            {
+              "name": "Extra chipotle sauce",
+              "priceDelta": 60
+            },
+            {
+              "name": "Fried egg",
+              "priceDelta": 90
+            },
+            {
+              "name": "Beef bacon",
+              "priceDelta": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Spicy Peri Peri Pizza",
+      "description": "Peri peri chicken, jalapeños and mozzarella.",
+      "price": 1290,
+      "image": "/images/products/pizza-7.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Pizza",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 5,
+          "options": [
+            {
+              "name": "Extra peri peri chicken",
+              "priceDelta": 200
+            },
+            {
+              "name": "Extra jalapeños",
+              "priceDelta": 80
+            },
+            {
+              "name": "Extra mozzarella",
+              "priceDelta": 150
+            },
+            {
+              "name": "Extra peri peri sauce",
+              "priceDelta": 60
+            },
+            {
+              "name": "Olives",
+              "priceDelta": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Spicy Wings (6 pcs)",
+      "description": "Six crispy wings tossed in hot sauce.",
+      "price": 720,
+      "image": "/images/products/chicken-2.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Fried Chicken",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 2,
+          "options": [
+            {
+              "name": "Extra dip",
+              "priceDelta": 60
+            },
+            {
+              "name": "Extra spicy",
+              "priceDelta": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Strawberry Shake",
+      "description": "Creamy strawberry milkshake.",
+      "price": 420,
+      "image": "/images/products/drink-6.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Cold Drinks",
+      "customizations": null
+    },
+    {
+      "name": "Truffle Mushroom Burger",
+      "description": "Beef patty, sautéed mushrooms, truffle mayo and Swiss cheese.",
+      "price": 1090,
+      "image": "/images/products/burger-3.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Burgers",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 5,
+          "options": [
+            {
+              "name": "Extra beef patty",
+              "priceDelta": 250
+            },
+            {
+              "name": "Extra Swiss cheese",
+              "priceDelta": 130
+            },
+            {
+              "name": "Extra mushrooms",
+              "priceDelta": 100
+            },
+            {
+              "name": "Extra truffle mayo",
+              "priceDelta": 70
+            },
+            {
+              "name": "Fried egg",
+              "priceDelta": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Veggie Delight Burger",
+      "description": "Crispy veggie patty, lettuce, tomato and garlic mayo.",
+      "price": 690,
+      "image": "/images/products/burger-9.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Burgers",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra veggie patty",
+              "priceDelta": 200
+            },
+            {
+              "name": "Extra cheese",
+              "priceDelta": 120
+            },
+            {
+              "name": "Extra lettuce",
+              "priceDelta": 40
+            },
+            {
+              "name": "Extra tomato",
+              "priceDelta": 40
+            },
+            {
+              "name": "Garlic mayo",
+              "priceDelta": 50
+            },
+            {
+              "name": "Jalapeños",
+              "priceDelta": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Veggie Supreme",
+      "description": "Bell peppers, olives, mushrooms, onion and mozzarella.",
+      "price": 1150,
+      "image": "/images/products/pizza-5.jpg",
+      "isAvailable": true,
+      "isFeatured": false,
+      "category": "Pizza",
+      "customizations": [
+        {
+          "name": "Add-ons",
+          "type": "MULTIPLE",
+          "isRequired": false,
+          "minSelect": 0,
+          "maxSelect": 6,
+          "options": [
+            {
+              "name": "Extra mozzarella",
+              "priceDelta": 150
+            },
+            {
+              "name": "Extra bell peppers",
+              "priceDelta": 70
+            },
+            {
+              "name": "Olives",
+              "priceDelta": 80
+            },
+            {
+              "name": "Mushrooms",
+              "priceDelta": 90
+            },
+            {
+              "name": "Jalapeños",
+              "priceDelta": 80
+            },
+            {
+              "name": "Extra onion",
+              "priceDelta": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

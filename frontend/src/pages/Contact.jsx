@@ -24,7 +24,7 @@ export default function Contact() {
             <MapPin size={18} color="#ff6b24" /> <span>Karachi, Pakistan</span>
           </div>
           <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
-            <Phone size={18} color="#ff6b24" /> <span>021-35874001</span>
+            <Phone size={18} color="#ff6b24" /> <span>021-35800000</span>
           </div>
           <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
             <Mail size={18} color="#ff6b24" /> <span>hello@cravely.pk</span>
