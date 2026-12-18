@@ -1,5 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&display=swap');
 
 .cravely {
   --orange: #ff6b24;
@@ -217,7 +216,6 @@
   background: linear-gradient(135deg, #ff6b24, #ff9f5a);
   box-shadow: 0 14px 30px -14px #ff6b24cc;
   transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
-  animation: explorePulse 2.6s ease-in-out infinite;
 }
 
 .hero-explore-btn::before {
@@ -229,7 +227,6 @@
   height: 100%;
   background: linear-gradient(100deg, transparent, #ffffff70, transparent);
   transform: skewX(-20deg);
-  animation: exploreShine 3.4s ease-in-out infinite;
   pointer-events: none;
 }
 
@@ -613,6 +610,48 @@
   gap: 60px;
 }
 
+.contact-section {
+  min-height: auto;
+  grid-template-columns: 1fr;
+  gap: 0;
+  background-color: #000;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .58)),
+    url("/images/contact-burger.jpg");
+  background-repeat: no-repeat, no-repeat;
+  background-position: center, center;
+  background-size: 100% 100%, auto 108%;
+}
+
+.contact-section input::placeholder,
+.contact-section textarea::placeholder {
+  color: #9a9a9a;
+  opacity: 1;
+  transition: color .2s ease;
+}
+
+.contact-section input:focus::placeholder,
+.contact-section textarea:focus::placeholder {
+  color: #ff6b24;
+}
+
+.contact-section input:focus,
+.contact-section textarea:focus {
+  outline: none;
+  border-color: #ff6b24 !important;
+  box-shadow: 0 0 0 1px #ff6b2433, 0 0 14px #ff6b2438;
+}
+
+@media (max-width: 900px) {
+  .contact-section {
+    background-image:
+      linear-gradient(rgba(0, 0, 0, .68), rgba(0, 0, 0, .68)),
+      url("/images/contact-burger.jpg");
+    background-position: center, center;
+    background-size: 100% 100%, cover;
+  }
+}
+
 .about-video {
   position: relative;
   display: grid;
@@ -623,7 +662,6 @@
   position: absolute;
   inset: 12% 8%;
   background: radial-gradient(circle, #ff6b2455, transparent 68%);
-  filter: blur(48px);
   pointer-events: none;
 }
 
@@ -887,7 +925,6 @@
   cursor: pointer;
   overflow: hidden;
   isolation: isolate;
-  animation: pillIn .55s cubic-bezier(.22, 1, .36, 1) both;
   transition: color .3s ease, border-color .3s ease,
     transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
 }
@@ -937,7 +974,6 @@
 .hero-pill.is-active .hero-pill-dot {
   background: #fff;
   box-shadow: 0 0 0 3px #ffffff2e;
-  animation: pillPulse 2.2s ease-in-out infinite;
 }
 
 .hero-pill-label {
@@ -983,7 +1019,6 @@
   border: 1px solid #ffffff10;
   border-radius: 16px;
   overflow: hidden;
-  animation: cardIn .6s cubic-bezier(.22, 1, .36, 1) both;
   transition: transform .45s cubic-bezier(.22, 1, .36, 1),
     border-color .35s ease, box-shadow .45s ease;
 }
@@ -1033,13 +1068,12 @@
   bottom: 12px;
   padding: 6px 11px;
   border-radius: 999px;
-  background: #101010cc;
+  background: #101010e6;
   border: 1px solid #ff6b2455;
   color: #ffc15b;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .4px;
-  backdrop-filter: blur(6px);
   transition: background .3s ease, border-color .3s ease;
 }
 
@@ -1161,10 +1195,8 @@
   top: 76px;
   z-index: 30;
   padding: 13px 7%;
-  background: #101010f2;
+  background: #101010;
   border-bottom: 1px solid #ffffff10;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .quick-nav-bar .hero-quick-nav {
@@ -1533,8 +1565,7 @@
   padding: 10px 12px;
   border-radius: 16px;
   border: 1px solid #ff6b2455;
-  background: #141414f2;
-  backdrop-filter: blur(10px);
+  background: #141414;
   box-shadow: 0 24px 60px -24px #000000cc, 0 0 0 1px #ffffff08 inset;
   animation: cartBarIn .35s cubic-bezier(.22, 1, .36, 1) both;
   color: inherit;

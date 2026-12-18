@@ -48,7 +48,11 @@ const MENU = [
   ["Chocolate Mousse", "Desserts", 420],
 ];
 
-const MENU_TEXT = MENU.map(([name, cat, price]) => `${name} (${cat}) - Rs. ${price}`).join("\n");
+const MENU_TEXT = MENU.map(([name, cat, price]) =>
+  cat === "Pizza"
+    ? `${name} (${cat}) - Small Rs. ${price - 300} / Medium Rs. ${price} / Large Rs. ${price + 400}`
+    : `${name} (${cat}) - Rs. ${price}`
+).join("\n");
 
 const SYSTEM_PROMPT = `You are CRAVELY Assistant, the official helper for the CRAVELY Kitchen website (cravely.pk), a food marketplace in Karachi, Pakistan.
 
@@ -69,6 +73,7 @@ Website facts:
 - Promo codes/discounts: none running. Prices are fixed; do not claim any discount.
 - Currency: Pakistani Rupees (Rs.).
 - Add-ons: available on product pages for some items.
+- Pizza sizes: every pizza comes in Small, Medium and Large. Menu prices are for Medium. Small is Rs. 300 less and Large is Rs. 400 more. Always mention all three sizes with prices when you list pizzas.
 - Style: keep replies short and helpful (2-4 sentences max). Be polite and concise.
 - Intelligence: Use conversation history. Give helpful recommendations, combos (burger + drink + dessert), and mention add-ons when relevant. Compare options by price. Stay within menu and facts.
 - Proactive: If the user is vague or says "suggest", propose a full combo (burger/pizza + drink + dessert) and one cheaper alternative. Ask one short follow-up question to refine taste/budget.

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api } from "../lib/api";
+import { loadBackendMenu } from "../lib/menu";
 import { ArrowLeft, ArrowUpRight, Minus, Plus } from "lucide-react";
-import { ITEM_ADDONS, MENU_ITEMS, money } from "../lib/format";
+import { ITEM_ADDONS, MENU_ITEMS, PIZZA_SIZES, money, pizzaSizePrice } from "../lib/format";
 import { useCart } from "../context/CartContext";
 import { useSeo } from "../lib/seo";
 
@@ -188,8 +188,11 @@ export default function ProductDetail() {
   const item = MENU_ITEMS.find((m) => m.id === id);
   const { cart, addItem, updateQuantity, removeItem, busy } = useCart();
   const [qty, setQty] = useState(1);
+  const [sizeId, setSizeId] = useState(null);
   const [addonQty, setAddonQty] = useState({});
   const [backendMap, setBackendMap] = useState({});
+  const [adding, setAdding] = useState(false);
+  const [error, setError] = useState("");
 
   useSeo({
     title: item ? `${item.name} — Order Online in Karachi` : "Menu item",
@@ -202,16 +205,9 @@ export default function ProductDetail() {
 
   useEffect(() => {
     let active = true;
-    api
-      .get("/api/restaurants/cravely-kitchen/menu", { auth: false })
-      .then((data) => {
-        if (!active) return;
-        const items = data.items || data.menuItems || data || [];
-        const map = {};
-        (Array.isArray(items) ? items : []).forEach((it) => {
-          map[`${it.name}|${it.price}`] = it;
-        });
-        setBackendMap(map);
+    loadBackendMenu()
+      .then((menu) => {
+        if (active) setBackendMap(menu.byKey);
       })
       .catch(() => {});
     return () => {
@@ -219,12 +215,7 @@ export default function ProductDetail() {
     };
   }, []);
 
-  const backend = item ? backendMap[`${item.name}|${item.price}`] : null;
-  const line = cart.items?.find(
-    (l) =>
-      (l.menuItemId === (backend?.id || id) || l.menuItem?.name === item?.name) &&
-      !l.options?.length
-  );
+  const backend = item ? backendMap[`${item.name}|${Number(item.price)}`] : null;
 
   const related = useMemo(() => {
     if (!item) return [];
@@ -243,33 +234,101 @@ export default function ProductDetail() {
     );
   }
 
-  const backendAddons = backend?.customizationGroups?.[0]?.options?.map((o) => ({
+  const backendGroups = backend?.customizationGroups || [];
+  const backendSizeGroup = backendGroups.find((g) => /size/i.test(g.name || ""));
+  const backendAddonGroup = backendGroups.find((g) => !/size/i.test(g.name || ""));
+  const backendAddons = backendAddonGroup?.options?.map((o) => ({
     id: o.id,
     name: o.name,
-    priceDelta: o.priceDelta,
+    priceDelta: Number(o.priceDelta),
   }));
   const addons = backendAddons?.length ? backendAddons : addonsFor(item);
+  const isPizza = item.category === "Pizza";
+  const sizes = !isPizza
+    ? []
+    : backendSizeGroup?.options?.length
+      ? backendSizeGroup.options.map((o) => ({
+          id: o.id,
+          name: o.name,
+          priceDelta: Number(o.priceDelta),
+        }))
+      : PIZZA_SIZES;
+  const selectedSize =
+    sizes.find((s) => s.id === sizeId) ||
+    sizes.find((s) => /medium/i.test(s.name)) ||
+    sizes[0] ||
+    null;
   const addonTotal = addons.reduce(
     (sum, a) => sum + (addonQty[a.id] || 0) * a.priceDelta,
     0
   );
-  const unitPrice = item.price + addonTotal;
+  const unitPrice =
+    item.price + (selectedSize ? selectedSize.priceDelta : 0) + addonTotal;
 
-  const handleAdd = () => {
-    const options = [];
-    addons.forEach((a) => {
-      const n = addonQty[a.id] || 0;
-      for (let i = 0; i < n; i++) options.push(a);
+  const selectedOptions = [];
+  if (selectedSize) {
+    selectedOptions.push({
+      id: selectedSize.id,
+      name: selectedSize.name,
+      priceDelta: selectedSize.priceDelta,
     });
-    addItem(
-      { id: backend?.id || item.id, name: item.name, price: item.price, image: item.image, restaurant: RESTAURANT_PLACEHOLDER },
-      { quantity: qty, options }
-    );
+  }
+  addons.forEach((a) => {
+    const n = addonQty[a.id] || 0;
+    for (let i = 0; i < n; i++) selectedOptions.push(a);
+  });
+
+  const optionSig = (options) =>
+    [...(options || [])]
+      .map((option) => option.name)
+      .sort()
+      .join("|");
+  const currentSig = optionSig(selectedOptions);
+  const line = cart.items?.find((l) => {
+    const sameItem =
+      l.menuItemId === (backend?.id || id) ||
+      l.menuItem?.id === (backend?.id || id) ||
+      l.menuItem?.name === item.name;
+    return sameItem && optionSig(l.options) === currentSig;
+  });
+
+  const maxAddons = backendAddonGroup?.maxSelect || 99;
+  const selectedAddonCount = addons.reduce((sum, a) => sum + (addonQty[a.id] || 0), 0);
+
+  const handleAdd = async () => {
+    if (adding) return;
+    setAdding(true);
+    setError("");
+    try {
+      await addItem(
+        {
+          id: backend?.id || item.id,
+          name: item.name,
+          price: item.price,
+          image: item.image,
+          restaurant: RESTAURANT_PLACEHOLDER,
+        },
+        { quantity: qty, options: selectedOptions }
+      );
+      setQty(1);
+      setAddonQty({});
+    } catch (err) {
+      setError(err?.message || "Could not add this item. Please try again.");
+    } finally {
+      setAdding(false);
+    }
   };
 
   const bumpAddon = (addonId, delta) => {
     setAddonQty((prev) => {
-      const next = Math.max(0, (prev[addonId] || 0) + delta);
+      const current = prev[addonId] || 0;
+      const total = addons.reduce((sum, a) => sum + (prev[a.id] || 0), 0);
+      if (delta > 0) {
+        // Server add-ons are unique options, so each add-on is selected once.
+        if (backend && current >= 1) return prev;
+        if (total >= maxAddons) return prev;
+      }
+      const next = Math.max(0, current + delta);
       const copy = { ...prev };
       if (next === 0) delete copy[addonId];
       else copy[addonId] = next;
@@ -288,7 +347,10 @@ export default function ProductDetail() {
           <img
             src={item.image}
             alt={item.name}
-            style={{ width: "100%", borderRadius: 12, display: "block", objectFit: "cover", aspectRatio: "4 / 3" }}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            style={{ width: "100%", borderRadius: 12, display: "block", objectFit: "cover", aspectRatio: "4 / 3", border: "1.5px solid #ff6b24", boxShadow: "0 0 0 1px #ff6b2426, 0 0 26px #ff6b2455" }}
           />
         </div>
 
@@ -297,6 +359,41 @@ export default function ProductDetail() {
           <h1 style={{ fontSize: 32, margin: "8px 0 12px", lineHeight: 1.1 }}>{item.name}</h1>
           <p style={{ color: "#b8b8b8", lineHeight: 1.6, marginBottom: 20 }}>{item.description}</p>
           <div style={{ fontSize: 28, fontWeight: 700, marginBottom: 24 }}>{money(unitPrice)}</div>
+
+          {sizes.length ? (
+            <div style={{ marginBottom: 24 }}>
+              <h3 style={{ fontSize: 16, marginBottom: 12 }}>Size</h3>
+              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+                {sizes.map((s) => {
+                  const active = selectedSize?.id === s.id;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setSizeId(s.id)}
+                      aria-pressed={active}
+                      style={{
+                        flex: "1 1 100px",
+                        padding: "10px 14px",
+                        borderRadius: 10,
+                        border: active ? "1.5px solid #ff6b24" : "1px solid #ffffff15",
+                        background: active ? "#ff6b241a" : "#191919",
+                        boxShadow: active ? "0 0 16px #ff6b2438" : "none",
+                        color: "#fff",
+                        cursor: "pointer",
+                        textAlign: "left",
+                      }}
+                    >
+                      <div style={{ fontWeight: 700 }}>{s.name}</div>
+                      <div style={{ color: active ? "#ff6b24" : "#b8b8b8", fontSize: 13 }}>
+                        {money(pizzaSizePrice(item.price, s))}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
 
           {addons.length ? (
           <div style={{ marginBottom: 24 }}>
@@ -313,7 +410,8 @@ export default function ProductDetail() {
                       justifyContent: "space-between",
                       padding: "10px 12px",
                       background: "#191919",
-                      border: "1px solid #ffffff15",
+                      border: "1.5px solid #ff6b24",
+                      boxShadow: "0 0 16px #ff6b2438",
                       borderRadius: 8,
                     }}
                   >
@@ -326,7 +424,12 @@ export default function ProductDetail() {
                         <Minus size={13} />
                       </button>
                       <span>{n}</span>
-                      <button type="button" onClick={() => bumpAddon(a.id, 1)} aria-label={`Increase ${a.name}`}>
+                      <button
+                        type="button"
+                        onClick={() => bumpAddon(a.id, 1)}
+                        aria-label={`Increase ${a.name}`}
+                        disabled={backend ? n >= 1 || selectedAddonCount >= maxAddons : false}
+                      >
                         <Plus size={15} />
                       </button>
                     </div>
@@ -336,6 +439,8 @@ export default function ProductDetail() {
             </div>
           </div>
           ) : null}
+
+          {error ? <p className="form-error">{error}</p> : null}
 
           {line ? (
             <div className="product-qty" style={{ display: "inline-flex", gap: 12, alignItems: "center" }}>
@@ -374,10 +479,10 @@ export default function ProductDetail() {
               <button
                 type="button"
                 className="primary-btn"
-                disabled={busy}
+                disabled={adding}
                 onClick={handleAdd}
               >
-                ADD TO CART <ArrowUpRight size={15} />
+                {adding ? "ADDING…" : "ADD TO CART"} <ArrowUpRight size={15} />
               </button>
             </div>
           )}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, ChefHat, Minus, Plus, ShieldCheck, Star } from "lucide-react";
 import { CATEGORY_IMAGES, FEATURED_CATEGORIES, MENU_ITEMS, money } from "../lib/format";
-import { api } from "../lib/api";
+import { loadBackendMenu } from "../lib/menu";
 import { useSeo } from "../lib/seo";
 import { useCart } from "../context/CartContext";
 
@@ -16,6 +16,7 @@ export default function Home() {
   const { cart, addItem, updateQuantity, removeItem, setDrawerOpen, busy } = useCart();
   const [activeCategory, setActiveCategory] = useState("Burgers");
   const [lastAdded, setLastAdded] = useState(null);
+  const [addingId, setAddingId] = useState(null);
   const [backendMap, setBackendMap] = useState({});
   const aboutVideoRef = useRef(null);
   const menuPreviewRef = useRef(null);
@@ -58,16 +59,9 @@ export default function Home() {
 
   useEffect(() => {
     let active = true;
-    api
-      .get("/api/restaurants/cravely-kitchen/menu", { auth: false })
-      .then((data) => {
-        if (!active) return;
-        const items = data.items || data.menuItems || data || [];
-        const map = {};
-        (Array.isArray(items) ? items : []).forEach((it) => {
-          map[`${it.name}|${it.price}`] = it;
-        });
-        setBackendMap(map);
+    loadBackendMenu()
+      .then((menu) => {
+        if (active) setBackendMap(menu.byKey);
       })
       .catch(() => {});
     return () => {
@@ -75,34 +69,40 @@ export default function Home() {
     };
   }, []);
 
-  const resolveBackend = (item) => backendMap[`${item.name}|${item.price}`];
+  const resolveBackend = (item) => backendMap[`${item.name}|${Number(item.price)}`];
 
-  const lineFor = (itemOrId) => {
-    const id = typeof itemOrId === "string" ? itemOrId : (resolveBackend(itemOrId)?.id || itemOrId.id);
-    const byId = cart.items?.find((line) => line.menuItemId === id && !line.options?.length);
-    if (byId) return byId;
-    const item = typeof itemOrId === "string" ? null : itemOrId;
-    if (item) {
-      return cart.items?.find(
-        (line) => line.menuItem?.name === item.name && !line.options?.length
-      );
-    }
-    return undefined;
+  const lineFor = (item) => {
+    const id = resolveBackend(item)?.id || item.id;
+    return cart.items?.find(
+      (line) =>
+        !line.options?.length &&
+        (line.menuItemId === id ||
+          line.menuItem?.id === id ||
+          line.menuItem?.name === item.name)
+    );
   };
 
-  const addToCart = (item) => {
-    setLastAdded(item);
-    const backend = resolveBackend(item);
-    addItem(
-      {
-        id: backend?.id || item.id,
-        name: item.name,
-        price: item.price,
-        image: item.image,
-        restaurant: RESTAURANT_PLACEHOLDER,
-      },
-      { quantity: 1 }
-    );
+  const addToCart = async (item) => {
+    if (addingId) return;
+    setAddingId(item.id);
+    try {
+      const backend = resolveBackend(item);
+      await addItem(
+        {
+          id: backend?.id || item.id,
+          name: item.name,
+          price: item.price,
+          image: item.image,
+          restaurant: RESTAURANT_PLACEHOLDER,
+        },
+        { quantity: 1 }
+      );
+      setLastAdded(item);
+    } catch {
+      // The cart toast already shows the error message.
+    } finally {
+      setAddingId(null);
+    }
   };
 
   const scrollToCategories = () => {
@@ -289,7 +289,13 @@ export default function Home() {
               >
                 <div className="product-image">
                   <Link to={`/product/${item.id}`} aria-label={`View ${item.name}`}>
-                    <img src={item.image} alt={item.name} loading="lazy" />
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      loading={index < 4 ? "eager" : "lazy"}
+                      fetchPriority={index < 4 ? "high" : "auto"}
+                      decoding="async"
+                    />
                   </Link>
                   <span className="product-price">{money(item.price)}</span>
                   <span className="product-shine" aria-hidden="true" />
@@ -333,10 +339,10 @@ export default function Home() {
                     <button
                       type="button"
                       className="product-add"
-                      disabled={busy}
+                      disabled={addingId === item.id}
                       onClick={() => addToCart(item)}
                     >
-                      ADD TO CART <ArrowUpRight size={15} />
+                      {addingId === item.id ? "ADDING…" : "ADD TO CART"} <ArrowUpRight size={15} />
                     </button>
                   )}
                 </div>
@@ -365,7 +371,13 @@ export default function Home() {
             >
               <div className="product-image">
                 <Link to={`/product/${item.id}`} aria-label={`View ${item.name}`}>
-                  <img src={item.image} alt={item.name} loading="lazy" />
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    loading={index < 4 ? "eager" : "lazy"}
+                    fetchPriority={index < 4 ? "high" : "auto"}
+                    decoding="async"
+                  />
                 </Link>
                 <span className="product-price">{money(item.price)}</span>
                 <span className="product-shine" aria-hidden="true" />
@@ -410,10 +422,10 @@ export default function Home() {
                     <button
                       type="button"
                       className="product-add"
-                      disabled={busy}
+                      disabled={addingId === item.id}
                       onClick={() => addToCart(item)}
                     >
-                      ADD TO CART <ArrowUpRight size={15} />
+                      {addingId === item.id ? "ADDING…" : "ADD TO CART"} <ArrowUpRight size={15} />
                     </button>
                   )}
               </div>

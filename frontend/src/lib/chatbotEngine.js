@@ -367,7 +367,7 @@ export function decideReply(raw, context = {}) {
   if (BROWSE_RE.test(q) && !categoryMeta && budget === null && !wantsSpicy && !wantsVeg) {
     const picks = sortFeaturedFirst(POPULAR_ITEMS).slice(0, 4);
     return {
-      text: `Hum ${MENU_ITEMS.length} items serve karte hain 5 categories mein: Burgers, Pizza, Fried Chicken, Cold Drinks aur Desserts. Shuru karne ke liye popular picks:`,
+      text: `Hum ${MENU_ITEMS.length} items serve karte hain 5 categories mein: Burgers, Pizza, Fried Chicken, Cold Drinks aur Desserts. Har pizza Small, Medium aur Large size mein milta hai. Shuru karne ke liye popular picks:`,
       items: picks,
       chips: CHIPS.menu,
     };
@@ -455,6 +455,10 @@ export function decideReply(raw, context = {}) {
     text = "Abhi crowd favourites:";
   } else {
     text = "Shuru karne ke liye popular picks:";
+  }
+
+  if (shown.some((i) => i.category === "Pizza")) {
+    text = `${text} Pizza Small, Medium aur Large size mein milta hai.`;
   }
 
   let chips = CHIPS.menu;

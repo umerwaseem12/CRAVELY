@@ -32,7 +32,7 @@ export default function Contact() {
   }
 
   return (
-    <section className="about-section" style={{ minHeight: "auto", gridTemplateColumns: "1fr", gap: 0 }}>
+    <section className="about-section contact-section">
       <div className="about-copy">
         <span className="section-kicker">GET IN TOUCH</span>
         <h2>

@@ -31,7 +31,7 @@ export function errorHandler(error, req, res, next) {
     statusCode = 422;
     message = "Validation failed";
     details = formatZodError(error);
-  } else if (error instanceof Prisma.PrismaClientKnownRequestError) {
+  } else if (typeof Prisma?.PrismaClientKnownRequestError === "function" && error instanceof Prisma.PrismaClientKnownRequestError) {
     if (error.code === "P2002") {
       statusCode = 409;
       message = "A record with these details already exists";
@@ -43,7 +43,7 @@ export function errorHandler(error, req, res, next) {
       statusCode = 409;
       message = "This record is still referenced by other data";
     }
-  } else if (error instanceof Prisma.PrismaClientValidationError) {
+  } else if (typeof Prisma?.PrismaClientValidationError === "function" && error instanceof Prisma.PrismaClientValidationError) {
     statusCode = 400;
     message = "Invalid data supplied to the database";
   } else if (error.type === "entity.parse.failed") {
@@ -58,8 +58,10 @@ export function errorHandler(error, req, res, next) {
     console.error("[api:error]", {
       method: req.method,
       url: req.originalUrl,
-      message: error.message,
-      stack: env.isProduction ? undefined : error.stack,
+      name: error?.name,
+      code: error?.code,
+      message: error?.message,
+      stack: error?.stack,
     });
   }
 

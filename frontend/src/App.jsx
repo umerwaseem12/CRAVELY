@@ -1,25 +1,47 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
-import Chatbot from "./components/Chatbot";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { Loader } from "./components/ui/Loader";
 import Home from "./pages/Home";
-import ProductDetail from "./pages/ProductDetail";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import RestaurantDetail from "./pages/RestaurantDetail";
-import Checkout from "./pages/Checkout";
-import OrderDetail from "./pages/OrderDetail";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Account from "./pages/Account";
-import NotFound from "./pages/NotFound";
 
+const Chatbot = lazy(() => import("./components/Chatbot"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const RestaurantDetail = lazy(() => import("./pages/RestaurantDetail"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const OrderDetail = lazy(() => import("./pages/OrderDetail"));
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const Account = lazy(() => import("./pages/Account"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 const OwnerDashboard = lazy(() => import("./pages/OwnerDashboard"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => {
+    const html = document.documentElement;
+    const reset = () => {
+      html.style.scrollBehavior = "auto";
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      document.body.scrollTop = 0;
+      html.scrollTop = 0;
+      html.style.scrollBehavior = "";
+    };
+    reset();
+    const frame = requestAnimationFrame(reset);
+    const timer = setTimeout(reset, 120);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [pathname]);
+  return null;
+}
 
 function Layout({ children }) {
   const { pathname } = useLocation();
@@ -32,20 +54,22 @@ function Layout({ children }) {
   }
   return (
     <div className="cravely app-shell">
+      <ScrollToTop />
       <Navbar />
       <main className="app-main">{children}</main>
       <Footer />
       <CartDrawer />
-      <Chatbot />
+      <Suspense fallback={null}>
+        <Chatbot />
+      </Suspense>
     </div>
   );
 }
 
 export default function App() {
   return (
-    <>
-      <Layout>
-      <Suspense fallback={<Loader label="Loading dashboard…" />}>
+    <Layout>
+      <Suspense fallback={<Loader label="Loading…" />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/product/:id" element={<ProductDetail />} />
@@ -100,6 +124,5 @@ export default function App() {
         </Routes>
       </Suspense>
     </Layout>
-    </>
   );
 }

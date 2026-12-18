@@ -119,6 +119,23 @@ export const MENU_ITEMS = [
 
 export const POPULAR_ITEMS = MENU_ITEMS.filter((i) => i.featured);
 
+// Pizza base price is Medium. Small is Rs. 300 less, Large is Rs. 400 more.
+export const PIZZA_SIZES = [
+  { id: "pizza-size-small", name: "Small", priceDelta: -300 },
+  { id: "pizza-size-medium", name: "Medium", priceDelta: 0 },
+  { id: "pizza-size-large", name: "Large", priceDelta: 400 },
+];
+
+export function pizzaSizePrice(basePrice, size) {
+  return Math.max(0, Number(basePrice || 0) + Number(size?.priceDelta || 0));
+}
+
+export function pizzaSizeLabel(basePrice, sep = " · ") {
+  return PIZZA_SIZES.map(
+    (size) => `${size.name} ${money(pizzaSizePrice(basePrice, size))}`
+  ).join(sep);
+}
+
 export const ITEM_ADDONS = {
   b1: [
     { id: "extra-patty", name: "Extra beef patty", priceDelta: 250 },

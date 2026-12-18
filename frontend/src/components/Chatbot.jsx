@@ -4,7 +4,7 @@ import { Check, Plus, Send, Trash2, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { decideReply, OFFERS_RE } from "../lib/chatbotEngine";
-import { money } from "../lib/format";
+import { money, pizzaSizeLabel } from "../lib/format";
 import { api } from "../lib/api";
 
 const AVATAR = "/images/chatbot/cravely-ai-avatar.jpg";
@@ -268,6 +268,11 @@ export default function Chatbot() {
                               <span>
                                 {money(item.price)} · {item.category}
                               </span>
+                              {item.category === "Pizza" ? (
+                                <div className="crv-chat-item-sizes">
+                                  {pizzaSizeLabel(item.price)}
+                                </div>
+                              ) : null}
                             </div>
                             <button
                               type="button"

@@ -10,6 +10,10 @@ import { useSeo } from "../lib/seo";
 
 const EXPRESS_FEE = 150;
 
+function cleanPhone(value) {
+  return String(value || "").replace(/[\s-]/g, "");
+}
+
 export default function Checkout() {
   useSeo({ title: "Checkout", path: "/checkout", noindex: true });
   const { user } = useAuth();
@@ -62,8 +66,9 @@ export default function Checkout() {
   const deliveryFee = useMemo(() => {
     if (!restaurant) return 0;
     if (deliveryMethod === "PICKUP") return 0;
-    if (deliveryMethod === "EXPRESS") return restaurant.deliveryFee + EXPRESS_FEE;
-    return restaurant.deliveryFee;
+    const base = Number(restaurant.deliveryFee || 0);
+    if (deliveryMethod === "EXPRESS") return base + EXPRESS_FEE;
+    return base;
   }, [restaurant, deliveryMethod]);
 
   const total = Math.max(0, (cart.subtotal || 0) + deliveryFee);
@@ -75,7 +80,9 @@ export default function Checkout() {
   async function saveAddress(event) {
     event.preventDefault();
     try {
-      const data = await api.post("/api/users/me/addresses", addressForm);
+      const phone = cleanPhone(addressForm.phone);
+      const payload = { ...addressForm, phone: phone || undefined };
+      const data = await api.post("/api/users/me/addresses", payload);
       setAddresses((current) => [data.address, ...current]);
       setAddressId(data.address.id);
       setShowAddressForm(false);
@@ -106,7 +113,7 @@ export default function Checkout() {
     try {
       const payload = {
         customerName: customerName.trim(),
-        customerPhone: customerPhone.trim(),
+        customerPhone: cleanPhone(customerPhone),
         deliveryMethod,
         paymentMethod,
         notes: notes.trim() || undefined,

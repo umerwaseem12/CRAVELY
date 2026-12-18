@@ -107,6 +107,27 @@
       "category": "Pizza",
       "customizations": [
         {
+          "name": "Size",
+          "type": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "name": "Small",
+              "priceDelta": -300
+            },
+            {
+              "name": "Medium",
+              "priceDelta": 0
+            },
+            {
+              "name": "Large",
+              "priceDelta": 400
+            }
+          ]
+        },
+        {
           "name": "Add-ons",
           "type": "MULTIPLE",
           "isRequired": false,
@@ -146,6 +167,27 @@
       "isFeatured": false,
       "category": "Pizza",
       "customizations": [
+        {
+          "name": "Size",
+          "type": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "name": "Small",
+              "priceDelta": -300
+            },
+            {
+              "name": "Medium",
+              "priceDelta": 0
+            },
+            {
+              "name": "Large",
+              "priceDelta": 400
+            }
+          ]
+        },
         {
           "name": "Add-ons",
           "type": "MULTIPLE",
@@ -228,6 +270,27 @@
       "isFeatured": false,
       "category": "Pizza",
       "customizations": [
+        {
+          "name": "Size",
+          "type": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "name": "Small",
+              "priceDelta": -300
+            },
+            {
+              "name": "Medium",
+              "priceDelta": 0
+            },
+            {
+              "name": "Large",
+              "priceDelta": 400
+            }
+          ]
+        },
         {
           "name": "Add-ons",
           "type": "MULTIPLE",
@@ -455,6 +518,27 @@
       "category": "Pizza",
       "customizations": [
         {
+          "name": "Size",
+          "type": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "name": "Small",
+              "priceDelta": -300
+            },
+            {
+              "name": "Medium",
+              "priceDelta": 0
+            },
+            {
+              "name": "Large",
+              "priceDelta": 400
+            }
+          ]
+        },
+        {
           "name": "Add-ons",
           "type": "MULTIPLE",
           "isRequired": false,
@@ -635,6 +719,27 @@
       "category": "Pizza",
       "customizations": [
         {
+          "name": "Size",
+          "type": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "name": "Small",
+              "priceDelta": -300
+            },
+            {
+              "name": "Medium",
+              "priceDelta": 0
+            },
+            {
+              "name": "Large",
+              "priceDelta": 400
+            }
+          ]
+        },
+        {
           "name": "Add-ons",
           "type": "MULTIPLE",
           "isRequired": false,
@@ -678,6 +783,27 @@
       "isFeatured": false,
       "category": "Pizza",
       "customizations": [
+        {
+          "name": "Size",
+          "type": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "name": "Small",
+              "priceDelta": -300
+            },
+            {
+              "name": "Medium",
+              "priceDelta": 0
+            },
+            {
+              "name": "Large",
+              "priceDelta": 400
+            }
+          ]
+        },
         {
           "name": "Add-ons",
           "type": "MULTIPLE",
@@ -993,6 +1119,27 @@
       "category": "Pizza",
       "customizations": [
         {
+          "name": "Size",
+          "type": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "name": "Small",
+              "priceDelta": -300
+            },
+            {
+              "name": "Medium",
+              "priceDelta": 0
+            },
+            {
+              "name": "Large",
+              "priceDelta": 400
+            }
+          ]
+        },
+        {
           "name": "Add-ons",
           "type": "MULTIPLE",
           "isRequired": false,
@@ -1154,6 +1301,27 @@
       "isFeatured": false,
       "category": "Pizza",
       "customizations": [
+        {
+          "name": "Size",
+          "type": "SINGLE",
+          "isRequired": true,
+          "minSelect": 1,
+          "maxSelect": 1,
+          "options": [
+            {
+              "name": "Small",
+              "priceDelta": -300
+            },
+            {
+              "name": "Medium",
+              "priceDelta": 0
+            },
+            {
+              "name": "Large",
+              "priceDelta": 400
+            }
+          ]
+        },
         {
           "name": "Add-ons",
           "type": "MULTIPLE",

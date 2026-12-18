@@ -424,7 +424,6 @@
   inset: 6% 4%;
   border-radius: 50%;
   background: radial-gradient(circle at 52% 42%, #ff6b2442, transparent 62%);
-  filter: blur(48px);
   pointer-events: none;
 }
 
@@ -469,13 +468,12 @@
   gap: 8px;
   padding: 10px 16px;
   border-radius: 999px;
-  background: #121212d9;
+  background: #121212e6;
   border: 1px solid #ffffff26;
   color: #f1f1f1;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.3px;
-  backdrop-filter: blur(8px);
   box-shadow: 0 16px 34px #00000080;
 }
 
@@ -1456,7 +1454,6 @@
   inset: 0;
   z-index: 80;
   background: #000000b3;
-  backdrop-filter: blur(3px);
   display: flex;
   justify-content: flex-end;
 }

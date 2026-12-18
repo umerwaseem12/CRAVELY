@@ -304,6 +304,13 @@
   text-overflow: ellipsis;
 }
 
+.crv-chat-item-sizes {
+  margin-top: 3px;
+  font-size: 9px;
+  line-height: 1.4;
+  color: #b8b8b8;
+}
+
 .crv-chat-add {
   flex-shrink: 0;
   display: inline-flex;

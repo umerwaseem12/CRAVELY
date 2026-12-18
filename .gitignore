@@ -13,3 +13,7 @@ backend/.devin/
 backend/prisma.config.backup
 
 backend/src/generated/
+
+.vercel
+.env*
+.neon

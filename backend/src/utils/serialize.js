@@ -1,9 +1,9 @@
-import { Prisma } from "@prisma/client";
-
 /** Prisma Decimal -> number for JSON responses. */
 export function money(value) {
   if (value === null || value === undefined) return 0;
-  if (value instanceof Prisma.Decimal) return Number(value.toFixed(2));
+  if (typeof value === "object" && typeof value.toFixed === "function") {
+    return Number(value.toFixed(2));
+  }
   return Number(value);
 }
 
@@ -65,6 +65,7 @@ export function serializeCart(cart) {
       options.reduce((sum, option) => sum + money(option.priceDelta), 0);
     return {
       id: line.id,
+      menuItemId: line.menuItemId,
       quantity: line.quantity,
       notes: line.notes,
       unitPrice,
