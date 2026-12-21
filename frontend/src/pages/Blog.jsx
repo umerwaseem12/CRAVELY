@@ -43,78 +43,48 @@ export default function Blog() {
   }, []);
 
   return (
-    <div>
-      <section className="about-section" style={{ minHeight: "auto", gridTemplateColumns: "1fr", gap: 0 }}>
-        <div className="about-copy">
-          <span className="section-kicker">CRAVELY BLOG</span>
-          <h1 style={{ fontSize: "clamp(32px, 5vw, 52px)", lineHeight: 1.1, margin: "8px 0 14px" }}>
-            Food <span>Guides</span>
-          </h1>
-          <p style={{ maxWidth: 720, color: "#999", fontSize: 14, lineHeight: 1.8 }}>
-            Simple guides for food lovers in Karachi. Learn how to pick a great burger, how cash on
-            delivery works and what to order for your next family night.
-          </p>
-        </div>
+    <div className="blog-page">
+      <section className="blog-hero">
+        <span className="section-kicker">CRAVELY BLOG</span>
+        <h1>
+          Food <span>Guides</span>
+        </h1>
+        <p>
+          Simple guides for food lovers in Karachi. Learn how to pick a great burger, how cash on
+          delivery works, and what to order for your next family night.
+        </p>
       </section>
 
-      <section style={{ padding: "10px 7% 60px" }}>
+      <section className="blog-list-section">
         {error ? <p className="form-error">{error}</p> : null}
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: 24,
-            maxWidth: 1100,
-          }}
-        >
+        <div className="blog-grid">
           {posts === null
             ? [0, 1, 2].map((item) => (
                 <div key={item} className="blog-skeleton-card" aria-hidden="true" />
               ))
             : posts.map((post) => (
-                <article
-                  key={post.slug}
-                  style={{
-                    border: "1px solid #ffffff12",
-                    borderRadius: 16,
-                    overflow: "hidden",
-                    background: "#141414",
-                    display: "flex",
-                    flexDirection: "column",
-                  }}
-                >
-                  <Link to={`/blog/${post.slug}`} aria-label={post.title}>
+                <article key={post.slug} className="blog-card">
+                  <Link to={`/blog/${post.slug}`} className="blog-card-image-link" aria-label={post.title}>
                     <img
                       src={post.coverImage || "/images/hero-burger-poster.jpg"}
                       alt={post.coverImageAlt || post.title}
                       loading="lazy"
-                      style={{ width: "100%", height: 200, objectFit: "cover", display: "block" }}
+                      className="blog-card-image"
                     />
                   </Link>
-                  <div style={{ padding: 20, display: "flex", flexDirection: "column", gap: 10, flex: 1 }}>
-                    <div style={{ display: "flex", gap: 14, color: "#999", fontSize: 12, alignItems: "center" }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-                        <Calendar size={13} color="#ff6b24" /> {formatDate(post.publishedAt)}
+                  <div className="blog-card-body">
+                    <div className="blog-card-meta">
+                      <span>
+                        <Calendar size={13} /> {formatDate(post.publishedAt)}
                       </span>
-                      <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-                        <Clock size={13} color="#ff6b24" /> {post.readTimeMinutes || 1} min read
+                      <span>
+                        <Clock size={13} /> {post.readTimeMinutes || 1} min read
                       </span>
                     </div>
-                    <h2 style={{ fontSize: 21, lineHeight: 1.25, margin: 0 }}>{post.title}</h2>
-                    <p style={{ color: "#999", fontSize: 14, lineHeight: 1.7, margin: 0 }}>{post.excerpt}</p>
-                    <Link
-                      to={`/blog/${post.slug}`}
-                      style={{
-                        marginTop: "auto",
-                        color: "#ff6b24",
-                        fontWeight: 700,
-                        fontSize: 14,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 6,
-                      }}
-                    >
+                    <h2 className="blog-card-title">{post.title}</h2>
+                    <p className="blog-card-excerpt">{post.excerpt}</p>
+                    <Link to={`/blog/${post.slug}`} className="blog-card-link">
                       Read article <ArrowUpRight size={16} />
                     </Link>
                   </div>
@@ -126,7 +96,7 @@ export default function Blog() {
           <p className="empty-message">No blog posts published yet. Please check back soon.</p>
         ) : null}
 
-        <div style={{ marginTop: 40, display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center" }}>
+        <div className="blog-hero-actions">
           <Link to="/#categories" className="primary-btn hero-explore-btn">
             BROWSE THE MENU <ArrowUpRight size={18} />
           </Link>
