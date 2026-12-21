@@ -1,4 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npx prisma migrate deploy && npx prisma generate && npm run seed:blog",
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
 }
