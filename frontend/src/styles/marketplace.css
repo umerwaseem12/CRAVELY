@@ -4046,3 +4046,104 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ----------------------------- admin blog polish ------------------------- */
+.admin-blog-panel {
+  background: linear-gradient(180deg, #161616 0%, #121212 100%);
+  border: 1px solid rgba(255, 107, 36, 0.16);
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.admin-blog-panel h2 {
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-blog-panel .panel-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 14px;
+}
+
+.admin-blog-post-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-blog-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  flex: 0 0 auto;
+  background: #1a1a1a;
+}
+
+.admin-blog-thumb-empty {
+  display: block;
+}
+
+.admin-blog-post-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-blog-slug {
+  color: #8f8f8f;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-blog-panel .data-table tbody tr:hover td {
+  background: rgba(255, 107, 36, 0.04);
+}
+
+.admin-blog-panel .badge.success {
+  background: rgba(95, 208, 134, 0.14);
+  color: #5fd086;
+  border: 1px solid rgba(95, 208, 134, 0.3);
+}
+
+.admin-blog-panel .badge.warning {
+  background: rgba(255, 193, 91, 0.14);
+  color: #ffc15b;
+  border: 1px solid rgba(255, 193, 91, 0.3);
+}
+
+.admin-blog-cover-preview {
+  max-width: 100%;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.admin-blog-preview-frame {
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 24px;
+  min-height: 420px;
+}
+
+.admin-blog-preview-frame .blog-content p {
+  color: #b5b5b5;
+}
+
+@media (max-width: 768px) {
+  .admin-blog-post-cell {
+    align-items: flex-start;
+  }
+  .admin-blog-thumb {
+    width: 44px;
+    height: 44px;
+  }
+}

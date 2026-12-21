@@ -217,7 +217,7 @@ export default function AdminBlogEditor() {
         <Loader label="Loading post…" />
       ) : (
         <form
-          className="panel blog-editor-form"
+          className="panel blog-editor-form admin-blog-panel"
           onSubmit={(event) => {
             event.preventDefault();
             save(form.status);
@@ -229,6 +229,11 @@ export default function AdminBlogEditor() {
               <Link to="/admin/blog" className="btn btn-ghost btn-sm">
                 <ArrowLeft size={14} /> Back to posts
               </Link>
+              {form.status === "PUBLISHED" && form.slug ? (
+                <a href={`/blog/${form.slug}`} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm">
+                  View live post
+                </a>
+              ) : null}
               {!isNew ? (
                 <button type="button" className="link-btn danger" onClick={deletePost} disabled={saving}>
                   <Trash2 size={14} /> Delete
@@ -336,7 +341,7 @@ export default function AdminBlogEditor() {
               </label>
               <small className="muted">JPG, PNG or WebP, max 2 MB.</small>
               {form.coverImage ? (
-                <img src={form.coverImage} alt={form.coverImageAlt || "Cover preview"} className="blog-cover-preview" />
+                <img src={form.coverImage} alt={form.coverImageAlt || "Cover preview"} className="blog-cover-preview admin-blog-cover-preview" />
               ) : null}
             </div>
           </div>
@@ -370,7 +375,7 @@ export default function AdminBlogEditor() {
 
             <div>
               <span className="blog-editor-preview-label">Preview</span>
-              <div className="blog-content blog-editor-preview" dangerouslySetInnerHTML={{ __html: previewHtml }} />
+              <div className="blog-content blog-editor-preview admin-blog-preview-frame" dangerouslySetInnerHTML={{ __html: previewHtml }} />
             </div>
           </div>
 

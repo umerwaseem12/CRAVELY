@@ -72,7 +72,7 @@ export default function AdminBlogList() {
       {notice ? <div className="toast admin-toast">{notice}</div> : null}
       {error ? <p className="form-error">{error}</p> : null}
 
-      <section className="panel">
+      <section className="panel admin-blog-panel">
         <div className="panel-head">
           <h2>Blog posts ({posts.length})</h2>
           <div className="head-actions">
@@ -111,7 +111,22 @@ export default function AdminBlogList() {
                 {posts.map((post) => (
                   <tr key={post.id}>
                     <td>
-                      <strong>{post.title}</strong>
+                      <div className="admin-blog-post-cell">
+                        {post.coverImage ? (
+                          <img
+                            src={post.coverImage}
+                            alt=""
+                            className="admin-blog-thumb"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span className="admin-blog-thumb admin-blog-thumb-empty" aria-hidden="true" />
+                        )}
+                        <div className="admin-blog-post-meta">
+                          <strong>{post.title}</strong>
+                          <span className="admin-blog-slug">/{post.slug}</span>
+                        </div>
+                      </div>
                     </td>
                     <td>{post.slug}</td>
                     <td>
