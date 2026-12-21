@@ -1,6 +1,6 @@
-export function Loader({ label = "Loading…" }) {
+export function Loader({ label = "Loading…", className = "" }) {
   return (
-    <div className="loader" role="status">
+    <div className={`loader ${className}`.trim()} role="status">
       <span className="loader-spinner" />
       {label}
     </div>

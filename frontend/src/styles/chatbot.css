@@ -7,7 +7,7 @@
   right: 22px;
   bottom: 22px;
   z-index: 70;
-  font-family: "DM Sans", sans-serif;
+  font-family: "DM Sans", "DM Sans Fallback", sans-serif;
 }
 
 /* ------------------------------- launcher -------------------------------- */
@@ -329,7 +329,7 @@
 }
 
 .crv-chat-add:hover:not(:disabled) {
-  background: var(--crv-orange);
+  background: #c9480f;
   border-color: var(--crv-orange);
   color: #111;
 }
@@ -372,7 +372,7 @@
 }
 
 .crv-chat-action:hover {
-  background: var(--crv-orange);
+  background: #c9480f;
   border-color: var(--crv-orange);
   color: #111;
 }
@@ -461,7 +461,7 @@
 }
 
 .crv-chat-input::placeholder {
-  color: #777;
+  color: #8f8f8f;
 }
 
 .crv-chat-input:focus {
@@ -495,7 +495,7 @@
   margin: 0;
   padding: 0 10px 9px;
   background: #141414;
-  color: #6f6f6f;
+  color: #8f8f8f;
   font-size: 8.5px;
   line-height: 1.4;
   text-align: center;

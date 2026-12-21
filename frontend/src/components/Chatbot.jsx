@@ -6,6 +6,7 @@ import { useCart } from "../context/CartContext";
 import { decideReply, OFFERS_RE } from "../lib/chatbotEngine";
 import { money, pizzaSizeLabel } from "../lib/format";
 import { api } from "../lib/api";
+import "../styles/chatbot.css";
 
 const AVATAR = "/images/chatbot/cravely-ai-avatar.jpg";
 

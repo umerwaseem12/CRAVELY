@@ -47,13 +47,55 @@
       content="https://cravely1.vercel.app/images/hero-burger-poster.jpg"
     />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&display=swap"
-    />
+    <link rel="preload" href="/fonts/dm-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/barlow-condensed-900.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "DM Sans";
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url("/fonts/dm-sans-latin-var.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("/fonts/barlow-condensed-700.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        font-style: normal;
+        font-weight: 800;
+        font-display: swap;
+        src: url("/fonts/barlow-condensed-800.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        font-style: normal;
+        font-weight: 900;
+        font-display: swap;
+        src: url("/fonts/barlow-condensed-900.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "DM Sans Fallback";
+        src: local("Arial");
+        size-adjust: 98%;
+        ascent-override: 101%;
+        descent-override: 29%;
+        line-gap-override: 0%;
+      }
+      @font-face {
+        font-family: "Barlow Condensed Fallback";
+        src: local("Arial Narrow"), local("Arial");
+        size-adjust: 74%;
+        ascent-override: 118%;
+        descent-override: 26%;
+        line-gap-override: 0%;
+      }
+    </style>
 
     <script type="application/ld+json">
       {
@@ -87,7 +129,8 @@
     </script>
   </head>
   <body>
-    <div id="root">
+    <div id="root"></div>
+    <noscript>
       <main>
         <h1>CRAVELY Kitchen — Burgers, Pizza &amp; Fried Chicken in Karachi</h1>
         <p>
@@ -113,10 +156,7 @@
           <a href="/privacy">Privacy Policy</a>
         </p>
       </main>
-    </div>
-    <noscript>
-      CRAVELY Kitchen — burgers, pizza, fried chicken, cold drinks and desserts. Order online
-      with cash on delivery in Karachi. Please enable JavaScript to use the menu and checkout.
+      <p>Please enable JavaScript to use the menu and checkout.</p>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>

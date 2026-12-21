@@ -35,9 +35,9 @@ export default function Contact() {
     <section className="about-section contact-section">
       <div className="about-copy">
         <span className="section-kicker">GET IN TOUCH</span>
-        <h2>
+        <h1>
           Contact <span>Us</span>
-        </h2>
+        </h1>
         <p>We'd love to hear from you. Reach out anytime.</p>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 40, marginTop: 30, maxWidth: 900 }}>

@@ -5,12 +5,12 @@ import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { Loader } from "./components/ui/Loader";
-import Home from "./pages/Home";
+import Contact from "./pages/Contact";
 
+const Home = lazy(() => import("./pages/Home"));
 const Chatbot = lazy(() => import("./components/Chatbot"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const About = lazy(() => import("./pages/About"));
-const Contact = lazy(() => import("./pages/Contact"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -72,7 +72,7 @@ function Layout({ children }) {
 export default function App() {
   return (
     <Layout>
-      <Suspense fallback={<Loader label="Loading…" />}>
+      <Suspense fallback={<Loader label="Loading…" className="route-loader" />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/product/:id" element={<ProductDetail />} />

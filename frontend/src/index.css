@@ -129,6 +129,12 @@ label.switch {
   animation: crvPageIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Reserve the viewport height while a lazy route loads, so the footer
+   does not jump up and back down. */
+.route-loader {
+  min-height: calc(100vh - 76px);
+}
+
 /* Respect users who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
   html {

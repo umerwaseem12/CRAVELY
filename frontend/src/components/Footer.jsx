@@ -13,7 +13,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-links">
-        <h4>Explore</h4>
+        <h2>Explore</h2>
         <Link to="/#categories">Menu</Link>
         <Link to="/about">About Us</Link>
         <Link to="/contact">Contact Us</Link>
@@ -22,7 +22,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-links">
-        <h4>Account</h4>
+        <h2>Account</h2>
         <Link to="/account">My orders</Link>
         <Link to="/account?tab=addresses">Saved addresses</Link>
         <Link to="/login">Sign in</Link>

@@ -141,7 +141,7 @@ export default function Checkout() {
     return (
       <div className="page narrow">
         <div className="empty-state">
-          <h3>Your cart is empty</h3>
+          <h2>Your cart is empty</h2>
           <p>Add a few dishes before checking out.</p>
           <Link to="/" className="btn btn-primary">
             Browse menu

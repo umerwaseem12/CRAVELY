@@ -362,7 +362,7 @@ export default function ProductDetail() {
 
           {sizes.length ? (
             <div style={{ marginBottom: 24 }}>
-              <h3 style={{ fontSize: 16, marginBottom: 12 }}>Size</h3>
+              <h2 style={{ fontSize: 16, marginBottom: 12 }}>Size</h2>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 {sizes.map((s) => {
                   const active = selectedSize?.id === s.id;
@@ -397,7 +397,7 @@ export default function ProductDetail() {
 
           {addons.length ? (
           <div style={{ marginBottom: 24 }}>
-            <h3 style={{ fontSize: 16, marginBottom: 12 }}>Add-ons</h3>
+            <h2 style={{ fontSize: 16, marginBottom: 12 }}>Add-ons</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {addons.map((a) => {
                 const n = addonQty[a.id] || 0;

@@ -7,7 +7,7 @@
   background: #101010;
   color: #fff;
   min-height: 100vh;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
   overflow: hidden;
 }
 
@@ -29,7 +29,7 @@
 }
 
 .logo {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: 34px;
   font-weight: 900;
   letter-spacing: -1.5px;
@@ -94,7 +94,7 @@
   right: -5px;
   width: 18px;
   height: 18px;
-  background: var(--orange);
+  background: #c9480f;
   color: #fff;
   font-size: 10px;
   font-weight: 800;
@@ -142,7 +142,7 @@
 }
 
 .hero-content h1 {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: clamp(76px, 9.5vw, 132px);
   line-height: .83;
   letter-spacing: -3px;
@@ -169,7 +169,7 @@
 }
 
 .primary-btn {
-  background: var(--orange);
+  background: #c9480f;
   color: #fff !important;
   min-height: 54px;
   padding: 0 25px;
@@ -184,7 +184,7 @@
 }
 
 .primary-btn:hover {
-  background: #ff854a;
+  background: #b03e0b;
   transform: translateY(-3px);
   box-shadow: 0 10px 35px #ff6b2440;
 }
@@ -213,7 +213,7 @@
   gap: 16px;
   font-size: 12px;
   letter-spacing: 1.4px;
-  background: linear-gradient(135deg, #ff6b24, #ff9f5a);
+  background: linear-gradient(135deg, #c9480f, #bd420c);
   box-shadow: 0 14px 30px -14px #ff6b24cc;
   transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
 }
@@ -237,12 +237,12 @@
   padding: 11px;
   border-radius: 50%;
   background: #fff;
-  color: #ff6b24;
+  color: #c9480f;
   transition: transform .3s ease, background .3s ease, color .3s ease;
 }
 
 .hero-explore-btn:hover {
-  background: linear-gradient(135deg, #ff7a3a, #ffb070);
+  background: linear-gradient(135deg, #c4470e, #b83f0a);
   transform: translateY(-3px) scale(1.03);
   box-shadow: 0 20px 42px -12px #ff6b24ff;
 }
@@ -284,14 +284,14 @@
 }
 
 .hero-stats strong {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: 27px;
   color: var(--orange);
 }
 
 .hero-stats span {
   font-size: 9px;
-  color: #777;
+  color: #8f8f8f;
   letter-spacing: 1.2px;
   font-weight: 700;
 }
@@ -309,7 +309,7 @@
   right: 0;
   font-size: 11px;
   letter-spacing: 2px;
-  color: #777;
+  color: #8f8f8f;
 }
 
 .hero-bottom-label {
@@ -319,7 +319,7 @@
   display: flex;
   align-items: center;
   gap: 15px;
-  color: #777;
+  color: #8f8f8f;
   font-size: 9px;
   letter-spacing: 2px;
   font-weight: 700;
@@ -345,7 +345,7 @@
 }
 
 .section-heading h2 {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: clamp(42px, 5vw, 65px);
   margin: 13px 0 0;
   line-height: 1;
@@ -353,6 +353,7 @@
 }
 
 .section-heading h2 span,
+.about-section h1 span,
 .about-section h2 span {
   color: var(--orange);
 }
@@ -404,7 +405,7 @@
 }
 
 .menu-item-btn:hover {
-  background: #ff6b24;
+  background: #c9480f;
   color: #fff;
 }
 
@@ -413,14 +414,14 @@
 }
 
 .category-card h3 {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: 22px;
   margin: 0 0 7px;
   text-transform: uppercase;
 }
 
 .category-card div span {
-  color: #777;
+  color: #8f8f8f;
   font-size: 9px;
   letter-spacing: 1px;
 }
@@ -489,7 +490,7 @@
   position: absolute;
   top: 16px;
   left: 16px;
-  background: var(--orange);
+  background: #c9480f;
   color: white;
   padding: 7px 12px;
   font-size: 9px;
@@ -509,7 +510,7 @@
 }
 
 .restaurant-title h3 {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: 27px;
   text-transform: uppercase;
   margin: 0;
@@ -589,7 +590,7 @@
 }
 
 .menu-item button:hover {
-  background: var(--orange);
+  background: #c9480f;
   color: #fff;
 }
 
@@ -617,7 +618,7 @@
   background-color: #000;
   background-image:
     linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .58)),
-    url("/images/contact-burger.jpg");
+    url("/images/contact-burger.webp");
   background-repeat: no-repeat, no-repeat;
   background-position: center, center;
   background-size: 100% 100%, auto 108%;
@@ -646,7 +647,7 @@
   .contact-section {
     background-image:
       linear-gradient(rgba(0, 0, 0, .68), rgba(0, 0, 0, .68)),
-      url("/images/contact-burger.jpg");
+      url("/images/contact-burger.webp");
     background-position: center, center;
     background-size: 100% 100%, cover;
   }
@@ -688,8 +689,9 @@
   mask-image: radial-gradient(ellipse 72% 76% at 50% 52%, #000 58%, transparent 100%);
 }
 
+.about-section h1,
 .about-section h2 {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: clamp(65px, 9vw, 115px);
   line-height: .85;
   margin: 25px 0;
@@ -712,7 +714,7 @@
 
 .footer p,
 .footer > span {
-  color: #777;
+  color: #8f8f8f;
   font-size: 9px;
   letter-spacing: 1px;
 }
@@ -723,7 +725,7 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
-  background: var(--orange);
+  background: #c9480f;
   color: white;
   padding: 15px 22px;
   display: flex;
@@ -917,7 +919,7 @@
   border: 1px solid #ffffff1a;
   background: #171717;
   color: #b5b5b5;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.4px;
@@ -934,7 +936,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(120deg, #ff6b24, #ff9f5a);
+  background: linear-gradient(120deg, #c9480f, #bd420c);
   opacity: 0;
   transform: translateY(100%);
   transition: opacity .35s ease, transform .45s cubic-bezier(.22, 1, .36, 1);
@@ -1078,7 +1080,7 @@
 }
 
 .product-card:hover .product-price {
-  background: #ff6b24;
+  background: #c9480f;
   color: #fff;
   border-color: #ff6b24;
 }
@@ -1091,7 +1093,7 @@
 }
 
 .product-info h3 {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: 20px;
   line-height: 1.1;
   letter-spacing: .3px;
@@ -1130,7 +1132,7 @@
 }
 
 .product-add:hover {
-  background: var(--orange);
+  background: #c9480f;
   border-color: var(--orange);
   color: #fff;
   transform: translateY(-1px);
@@ -1144,7 +1146,7 @@
 .product-category {
   font-size: 9px;
   letter-spacing: 1.4px;
-  color: #6f6f6f;
+  color: #8f8f8f;
   text-transform: uppercase;
   font-weight: 700;
 }
@@ -1381,7 +1383,7 @@
 
 .category-note strong {
   display: block;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: 18px;
   font-weight: 800;
   letter-spacing: .5px;
@@ -1427,7 +1429,7 @@
 .category-grid .category-card h3,
 .category-row2 .category-card h3 {
   color: #ff6b24;
-  background: linear-gradient(120deg, #ff6b24, #ff9f5a);
+  background: linear-gradient(120deg, #c9480f, #bd420c);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1436,7 +1438,7 @@
 /* Category titles: DM Sans, wider tracking (different from condensed headings) */
 .category-grid .category-card h3,
 .category-row2 .category-card h3 {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
   font-weight: 800;
   font-size: 15px;
   letter-spacing: 0.8px;
@@ -1447,7 +1449,7 @@
 /* Category titles: light italic, normal case */
 .category-grid .category-card h3,
 .category-row2 .category-card h3 {
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
   font-style: italic;
   font-weight: 700;
   font-size: 18px;
@@ -1459,7 +1461,7 @@
 /* Category titles: site display font (Barlow Condensed) */
 .category-grid .category-card h3,
 .category-row2 .category-card h3 {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-style: normal;
   font-weight: 700;
   font-size: 19px;
@@ -1503,7 +1505,7 @@
   margin: 0;
   max-width: 42ch;
   color: #9a9a9a;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', 'DM Sans Fallback', sans-serif;
   font-size: 12.5px;
   line-height: 1.5;
   letter-spacing: .2px;
@@ -1535,7 +1537,7 @@
 }
 
 .product-qty button:hover:not(:disabled) {
-  background: var(--orange);
+  background: #c9480f;
   color: #fff;
 }
 
@@ -1545,7 +1547,7 @@
 }
 
 .product-qty span {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: 17px;
   font-weight: 700;
   color: #fff;
@@ -1617,7 +1619,7 @@
 }
 
 .cart-bar-text strong {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: .6px;
@@ -1663,7 +1665,8 @@
     letter-spacing: -2px;
   }
 
-  .about-section h2 {
+  .about-section h1,
+.about-section h2 {
     font-size: clamp(44px, 13vw, 64px);
   }
 

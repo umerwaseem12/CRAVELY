@@ -33,9 +33,9 @@ export default function About() {
       <section className="about-section" style={{ minHeight: "auto", gridTemplateColumns: "1fr", gap: 0 }}>
         <div className="about-copy">
           <span className="section-kicker">ABOUT US</span>
-          <h2>
+          <h1>
             About <span>CRAVELY</span>
-          </h2>
+          </h1>
           <p style={{ maxWidth: 720 }}>
             CRAVELY Kitchen — one kitchen, one standard. Fresh ingredients, honest prices, cash on delivery.
           </p>

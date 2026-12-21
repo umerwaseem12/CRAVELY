@@ -198,7 +198,7 @@ export default function Account() {
           <Loader label="Loading your orders…" />
         ) : orders.length === 0 ? (
           <div className="empty-state">
-            <h3>No orders yet</h3>
+            <h2>No orders yet</h2>
             <p>Your first CRAVELY order is waiting to happen.</p>
             <Link to="/" className="btn btn-primary">
               Find food
