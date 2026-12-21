@@ -70,12 +70,44 @@ async function request(path, { method = "GET", body, auth = true } = {}) {
   return payload;
 }
 
+async function uploadFile(path, file) {
+  const formData = new FormData();
+  formData.append("file", file);
+  const headers = {};
+  const token = getToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  let response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, { method: "POST", headers, body: formData });
+  } catch {
+    throw new ApiError(0, "Cannot reach the CRAVELY server. Check your connection and try again.");
+  }
+
+  let payload = null;
+  try {
+    payload = await response.json();
+  } catch {
+    payload = null;
+  }
+
+  if (!response.ok) {
+    throw new ApiError(
+      response.status,
+      payload?.message || "Upload failed. Please try again.",
+      payload?.details
+    );
+  }
+  return payload;
+}
+
 export const api = {
   get: (path, options) => request(path, options),
   post: (path, body, options) => request(path, { ...options, method: "POST", body }),
   patch: (path, body, options) => request(path, { ...options, method: "PATCH", body }),
   put: (path, body, options) => request(path, { ...options, method: "PUT", body }),
   delete: (path, options) => request(path, { ...options, method: "DELETE" }),
+  uploadFile,
 };
 
 export function queryString(params) {

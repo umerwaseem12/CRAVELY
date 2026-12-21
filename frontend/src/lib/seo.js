@@ -32,11 +32,16 @@ export function useSeo({
   type = "website",
   noindex = false,
   jsonLd = null,
+  brandSuffix = true,
 } = {}) {
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : "";
 
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE_NAME}` : DEFAULT_TITLE;
+    const fullTitle = title
+      ? brandSuffix
+        ? `${title} | ${SITE_NAME}`
+        : title
+      : DEFAULT_TITLE;
     const url = `${SITE_URL}${path === "/" ? "/" : path}`;
 
     document.title = fullTitle;
@@ -80,5 +85,5 @@ export function useSeo({
     } else if (script) {
       script.remove();
     }
-  }, [title, description, path, image, type, noindex, jsonLdString]);
+  }, [title, description, path, image, type, noindex, jsonLdString, brandSuffix]);
 }

@@ -275,3 +275,61 @@ export const contactMessageSchema = z.object({
 export const contactReplySchema = z.object({
   reply: z.string().trim().min(1, "Reply is required").max(2000),
 });
+
+/* --------------------------------- blog --------------------------------- */
+
+const blogSlug = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .max(120, "Slug is too long")
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and single hyphens only");
+
+const blogImage = z
+  .string()
+  .trim()
+  .max(500, "Image URL is too long")
+  .refine(
+    (value) => value === "" || /^(\/|https?:\/\/)/i.test(value),
+    "Enter an image URL that starts with https:// or /"
+  );
+
+const relatedLinksSchema = z
+  .array(
+    z.object({
+      to: z.string().trim().min(1).max(300),
+      label: z.string().trim().min(1).max(160),
+    })
+  )
+  .max(10)
+  .optional();
+
+export const blogPostSchema = z.object({
+  title: z.string().trim().min(1, "Title is required").max(200, "Title is too long"),
+  slug: blogSlug.optional(),
+  metaTitle: z.string().trim().max(60, "Meta title must be 60 characters or fewer").optional(),
+  metaDescription: z
+    .string()
+    .trim()
+    .max(160, "Meta description must be 160 characters or fewer")
+    .optional(),
+  excerpt: z.string().trim().max(500, "Excerpt must be 500 characters or fewer").optional(),
+  content: z.string().max(200000, "Content is too long").optional(),
+  coverImage: blogImage.optional(),
+  coverImageAlt: z.string().trim().max(200, "Image alt text is too long").optional(),
+  status: z.enum(["DRAFT", "PUBLISHED"]).optional(),
+  relatedLinks: relatedLinksSchema,
+});
+
+export const blogPostUpdateSchema = blogPostSchema
+  .partial()
+  .refine((value) => Object.keys(value).length > 0, {
+    message: "Provide at least one field to update",
+  });
+
+export const blogAdminQuerySchema = z.object({
+  page: z.coerce.number().int().positive().optional(),
+  limit: z.coerce.number().int().positive().max(50).optional(),
+  status: z.enum(["DRAFT", "PUBLISHED"]).optional(),
+  search: z.string().trim().max(120).optional(),
+});

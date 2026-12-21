@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   Banknote,
   ExternalLink,
+  FileText,
   LayoutDashboard,
   Mail,
   LogOut,
@@ -39,6 +40,7 @@ const TABS = [
   { id: "orders", label: "Orders", icon: ShoppingBag, hint: "Track and update live orders" },
   { id: "reviews", label: "Reviews", icon: Star, hint: "Moderate customer feedback" },
   { id: "messages", label: "Messages", icon: Mail, hint: "Contact form messages" },
+  { id: "blog", label: "Blog", icon: FileText, hint: "Write and publish blog posts", to: "/admin/blog" },
   { id: "settings", label: "Settings", icon: Settings, hint: "Platform configuration" },
 ];
 
@@ -239,6 +241,18 @@ export default function AdminDashboard() {
           {TABS.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
+            if (item.to) {
+              return (
+                <Link
+                  key={item.id}
+                  to={item.to}
+                  className="admin-nav-item"
+                >
+                  <Icon size={17} />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            }
             return (
               <button
                 key={item.id}

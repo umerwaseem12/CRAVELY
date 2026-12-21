@@ -37,7 +37,7 @@ app.use(
   })
 );
 
-app.use(express.json({ limit: "200kb" }));
+app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false, limit: "200kb" }));
 
 if (!env.isProduction) {

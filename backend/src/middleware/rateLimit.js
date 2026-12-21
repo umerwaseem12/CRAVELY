@@ -38,6 +38,24 @@ export const chatLimiter = rateLimit({
   message: { success: false, message: "Too many chat messages. Please slow down." },
 });
 
+/** Admin panel endpoints (blog CRUD and other admin tools). */
+export const adminLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 300,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { success: false, message: "Too many admin requests. Please slow down." },
+});
+
+/** Admin image uploads. */
+export const uploadLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 60,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { success: false, message: "Too many uploads. Please try again later." },
+});
+
 /** Write-heavy endpoints (reviews, favourites, orders). */
 export const writeLimiter = rateLimit({
   windowMs: 60 * 1000,

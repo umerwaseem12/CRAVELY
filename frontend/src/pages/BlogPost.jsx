@@ -1,51 +1,57 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowUpRight, Calendar, Clock } from "lucide-react";
-import { getPostBySlug } from "../data/blogPosts";
+import { api } from "../lib/api";
 import { SITE_URL, useSeo } from "../lib/seo";
 
-const H2 = ({ children }) => (
-  <h2 style={{ fontSize: 24, marginTop: 36, marginBottom: 12, color: "#fff", lineHeight: 1.25 }}>{children}</h2>
-);
-
-const H3 = ({ children }) => (
-  <h3 style={{ fontSize: 18, marginTop: 24, marginBottom: 8, color: "#fff", lineHeight: 1.3 }}>{children}</h3>
-);
-
-const P = ({ children }) => (
-  <p style={{ color: "#b5b5b5", fontSize: 15, lineHeight: 1.8, marginBottom: 14 }}>{children}</p>
-);
-
-const UL = ({ children }) => (
-  <ul style={{ color: "#b5b5b5", fontSize: 15, lineHeight: 1.8, paddingLeft: 22, marginBottom: 16 }}>
-    {children}
-  </ul>
-);
-
 function formatDate(value) {
-  return new Date(`${value}T00:00:00`).toLocaleDateString("en-PK", {
+  if (!value) return "";
+  return new Date(value).toLocaleDateString("en-PK", {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
 }
 
-function readTime(post) {
-  const words = post.content.reduce((total, block) => {
-    if (block.type === "ul") return total + block.items.join(" ").split(/\s+/).length;
-    return total + block.text.split(/\s+/).length;
-  }, 0);
-  return `${Math.max(1, Math.round(words / 200))} min read`;
-}
-
 export default function BlogPost() {
   const { slug } = useParams();
-  const post = getPostBySlug(slug);
+  const [post, setPost] = useState(null);
+  const [status, setStatus] = useState("loading");
+
+  useEffect(() => {
+    let active = true;
+    setStatus("loading");
+    setPost(null);
+    api
+      .get(`/api/blog/${encodeURIComponent(slug)}`, { auth: false })
+      .then((data) => {
+        if (!active) return;
+        setPost(data.post);
+        setStatus("ready");
+      })
+      .catch(() => {
+        if (!active) return;
+        setStatus("notfound");
+      });
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  const imageUrl = post?.coverImage
+    ? post.coverImage.startsWith("http")
+      ? post.coverImage
+      : `${SITE_URL}${post.coverImage}`
+    : undefined;
 
   useSeo({
-    title: post ? post.title : "Post Not Found",
-    description: post ? post.metaDescription : "The blog post you are looking for is not available.",
-    path: post ? `/blog/${post.slug}` : `/blog/${slug}`,
-    image: post ? `${SITE_URL}${post.image}` : undefined,
+    title: post ? post.metaTitle || post.title : status === "notfound" ? "Post Not Found" : "Blog Post",
+    brandSuffix: post?.metaTitle ? false : true,
+    description: post
+      ? post.metaDescription || "Read this food guide from CRAVELY Kitchen in Karachi."
+      : "The blog post you are looking for is not available.",
+    path: `/blog/${post?.slug || slug}`,
+    image: imageUrl,
     type: post ? "article" : "website",
     noindex: !post,
     jsonLd: post
@@ -53,11 +59,11 @@ export default function BlogPost() {
           "@context": "https://schema.org",
           "@type": "Article",
           headline: post.title,
-          description: post.metaDescription,
-          datePublished: post.date,
-          dateModified: post.date,
-          image: [`${SITE_URL}${post.image}`],
-          author: { "@type": "Organization", name: "CRAVELY Kitchen" },
+          description: post.metaDescription || post.excerpt || post.title,
+          datePublished: post.publishedAt,
+          dateModified: post.updatedAt || post.publishedAt,
+          image: imageUrl ? [imageUrl] : undefined,
+          author: { "@type": "Organization", name: post.author || "CRAVELY Kitchen" },
           publisher: {
             "@type": "Organization",
             name: "CRAVELY Kitchen",
@@ -70,7 +76,30 @@ export default function BlogPost() {
       : null,
   });
 
-  if (!post) {
+  if (status === "loading") {
+    return (
+      <div>
+        <section className="about-section" style={{ minHeight: "auto", gridTemplateColumns: "1fr", gap: 0 }}>
+          <div className="about-copy blog-post-loading" aria-busy="true">
+            <span className="section-kicker">CRAVELY BLOG</span>
+            <div className="blog-skeleton-line blog-skeleton-title" />
+            <div className="blog-skeleton-line blog-skeleton-meta" />
+          </div>
+        </section>
+        <section style={{ padding: "10px 7% 60px" }}>
+          <div style={{ maxWidth: 860 }} aria-hidden="true">
+            <div className="blog-skeleton-image" />
+            <div className="blog-skeleton-line" />
+            <div className="blog-skeleton-line" />
+            <div className="blog-skeleton-line" style={{ width: "86%" }} />
+            <div className="blog-skeleton-line" style={{ width: "72%" }} />
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  if (status === "notfound" || !post) {
     return (
       <div className="page narrow">
         <div className="empty-state">
@@ -94,74 +123,65 @@ export default function BlogPost() {
           </h1>
           <p style={{ display: "flex", flexWrap: "wrap", gap: 16, color: "#999", fontSize: 13, alignItems: "center" }}>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-              <Calendar size={15} color="#ff6b24" /> {formatDate(post.date)}
+              <Calendar size={15} color="#ff6b24" /> {formatDate(post.publishedAt)}
             </span>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-              <Clock size={15} color="#ff6b24" /> {readTime(post)}
+              <Clock size={15} color="#ff6b24" /> {post.readTimeMinutes || 1} min read
             </span>
-            <span>By CRAVELY Kitchen</span>
+            <span>By {post.author || "CRAVELY Kitchen"}</span>
           </p>
         </div>
       </section>
 
       <section style={{ padding: "10px 7% 60px" }}>
         <article style={{ maxWidth: 860 }}>
-          <img
-            src={post.image}
-            alt={post.imageAlt}
-            style={{
-              width: "100%",
-              maxHeight: 440,
-              objectFit: "cover",
-              borderRadius: 16,
-              border: "1px solid #ffffff12",
-              marginBottom: 24,
-              display: "block",
-            }}
-          />
+          {post.coverImage ? (
+            <img
+              src={post.coverImage}
+              alt={post.coverImageAlt || post.title}
+              style={{
+                width: "100%",
+                maxHeight: 440,
+                objectFit: "cover",
+                borderRadius: 16,
+                border: "1px solid #ffffff12",
+                marginBottom: 24,
+                display: "block",
+              }}
+            />
+          ) : null}
 
-          <p style={{ color: "#ddd", fontSize: 17, lineHeight: 1.8, marginBottom: 18 }}>{post.excerpt}</p>
+          {post.excerpt ? (
+            <p style={{ color: "#ddd", fontSize: 17, lineHeight: 1.8, marginBottom: 18 }}>{post.excerpt}</p>
+          ) : null}
 
-          {post.content.map((block, index) => {
-            if (block.type === "h2") return <H2 key={index}>{block.text}</H2>;
-            if (block.type === "h3") return <H3 key={index}>{block.text}</H3>;
-            if (block.type === "ul") {
-              return (
-                <UL key={index}>
-                  {block.items.map((item, i) => (
-                    <li key={i} style={{ marginBottom: 6 }}>
-                      {item}
-                    </li>
-                  ))}
-                </UL>
-              );
-            }
-            return <P key={index}>{block.text}</P>;
-          })}
+          <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.content || "" }} />
 
-          <div
-            style={{
-              marginTop: 40,
-              padding: 20,
-              border: "1px solid #ffffff12",
-              borderRadius: 16,
-              background: "#141414",
-            }}
-          >
-            <h2 style={{ fontSize: 20, marginBottom: 12, color: "#fff" }}>Related links</h2>
-            <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>
-              {post.relatedLinks.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    style={{ color: "#ff6b24", fontSize: 15, display: "inline-flex", alignItems: "center", gap: 6 }}
-                  >
-                    {link.label} <ArrowUpRight size={15} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {Array.isArray(post.relatedLinks) && post.relatedLinks.length ? (
+            <div
+              style={{
+                marginTop: 40,
+                padding: 20,
+                border: "1px solid #ffffff12",
+                borderRadius: 16,
+                background: "#141414",
+              }}
+            >
+              <h2 style={{ fontSize: 20, marginBottom: 12, color: "#fff" }}>Related links</h2>
+              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>
+                {post.relatedLinks.map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      style={{ color: "#ff6b24", fontSize: 15, display: "inline-flex", alignItems: "center", gap: 6 }}
+                    >
+                      {link.label} <ArrowUpRight size={15} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           <div style={{ marginTop: 32, display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
             <Link to="/#categories" className="primary-btn hero-explore-btn">

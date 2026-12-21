@@ -466,6 +466,31 @@ model ContactMessage {
   @@index([createdAt])
 }
 
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model BlogPost {
+  id              String     @id @default(uuid())
+  slug            String     @unique
+  title           String
+  metaTitle       String?
+  metaDescription String?
+  excerpt         String?
+  content         String     @default("")
+  coverImage      String?
+  coverImageAlt   String?
+  status          BlogStatus @default(DRAFT)
+  publishedAt     DateTime?
+  author          String     @default("CRAVELY Kitchen")
+  relatedLinks    Json?
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@index([status, publishedAt])
+}
+
 model PlatformSetting {
   id        String   @id @default(uuid())
   key       String   @unique

@@ -11,6 +11,7 @@ import ownerRoutes from "./owner.routes.js";
 import adminRoutes from "./admin.routes.js";
 import chatRoutes from "./chat.routes.js";
 import contactRoutes from "./contact.routes.js";
+import blogRoutes from "./blog.routes.js";
 
 const router = Router();
 
@@ -26,5 +27,6 @@ router.use("/owner", ownerRoutes);
 router.use("/admin", adminRoutes);
 router.use("/chat", chatRoutes);
 router.use("/contact", contactRoutes);
+router.use("/blog", blogRoutes);
 
 export default router;

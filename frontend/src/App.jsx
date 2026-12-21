@@ -23,6 +23,8 @@ const Account = lazy(() => import("./pages/Account"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const OwnerDashboard = lazy(() => import("./pages/OwnerDashboard"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminBlogList = lazy(() => import("./pages/AdminBlogList"));
+const AdminBlogEditor = lazy(() => import("./pages/AdminBlogEditor"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -122,6 +124,30 @@ export default function App() {
             element={
               <ProtectedRoute roles={["ADMIN"]}>
                 <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/blog"
+            element={
+              <ProtectedRoute roles={["ADMIN"]}>
+                <AdminBlogList />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/blog/new"
+            element={
+              <ProtectedRoute roles={["ADMIN"]}>
+                <AdminBlogEditor />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/blog/:id/edit"
+            element={
+              <ProtectedRoute roles={["ADMIN"]}>
+                <AdminBlogEditor />
               </ProtectedRoute>
             }
           />
