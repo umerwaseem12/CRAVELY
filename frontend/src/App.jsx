@@ -11,6 +11,9 @@ const Chatbot = lazy(() => import("./components/Chatbot"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Privacy = lazy(() => import("./pages/Privacy"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
 const RestaurantDetail = lazy(() => import("./pages/RestaurantDetail"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const OrderDetail = lazy(() => import("./pages/OrderDetail"));
@@ -75,6 +78,9 @@ export default function App() {
           <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/restaurant/:slug" element={<RestaurantDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />

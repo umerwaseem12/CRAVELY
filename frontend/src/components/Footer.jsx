@@ -17,6 +17,8 @@ export default function Footer() {
         <Link to="/#categories">Menu</Link>
         <Link to="/about">About Us</Link>
         <Link to="/contact">Contact Us</Link>
+        <Link to="/blog">Blog</Link>
+        <Link to="/privacy">Privacy Policy</Link>
       </div>
 
       <div className="footer-links">

@@ -4,7 +4,7 @@ A Pakistani multi-restaurant food ordering marketplace: React + Vite frontend, E
 
 - **Frontend:** React 19, Vite, React Router, plain CSS design system, GSAP + React Three Fiber for the 3D hero
 - **Backend:** Node.js, Express 5, Prisma 6, PostgreSQL, JWT auth, Zod validation, bcrypt
-- **Live frontend:** https://cravely-nine.vercel.app
+- **Live frontend:** https://cravely1.vercel.app
 
 ---
 
@@ -176,7 +176,7 @@ Use a managed Postgres (Neon, Supabase, Railway, Render). Copy its connection st
    TRUST_PROXY=1
    DATABASE_URL=postgresql://…?sslmode=require
    JWT_SECRET=<openssl rand -hex 32>
-   CORS_ORIGINS=https://cravely-nine.vercel.app,https://your-domain.pk
+   CORS_ORIGINS=https://cravely1.vercel.app,https://your-domain.pk
    ```
 5. Health check: `GET /api/health`
 6. Seed once (optional): `npm run seed`

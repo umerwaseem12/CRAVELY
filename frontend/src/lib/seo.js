@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 export const SITE_URL = (
-  import.meta.env.VITE_SITE_URL || "https://cravely-nine.vercel.app"
+  import.meta.env.VITE_SITE_URL || "https://cravely1.vercel.app"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "CRAVELY";

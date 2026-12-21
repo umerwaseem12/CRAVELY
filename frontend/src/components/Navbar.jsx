@@ -40,6 +40,7 @@ export default function Navbar() {
           </NavLink>
           <NavLink to="/contact">Contact Us</NavLink>
           <NavLink to="/about">About Us</NavLink>
+          <NavLink to="/blog">Blog</NavLink>
         </nav>
 
         <div className="nav-actions">

@@ -16,6 +16,7 @@ import StarRating from "../components/ui/StarRating";
 import { Loader } from "../components/ui/Loader";
 import { api } from "../lib/api";
 import { money } from "../lib/format";
+import { useSeo } from "../lib/seo";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
@@ -37,6 +38,11 @@ export default function RestaurantDetail() {
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState("");
   const [reviewStatus, setReviewStatus] = useState("");
+
+  useSeo({
+    title: restaurant?.name ? `${restaurant.name} — Order Online in Karachi` : "Restaurant",
+    path: `/restaurant/${slug}`,
+  });
 
   const load = useCallback(async () => {
     setLoading(true);

@@ -332,11 +332,11 @@ async function main() {
 
   console.log("\n== cors ==");
   const corsOk = await fetch(`${BASE}/api/restaurants`, {
-    headers: { Origin: "https://cravely-nine.vercel.app" },
+    headers: { Origin: "https://cravely1.vercel.app" },
   });
   check(
     "vercel origin allowed",
-    corsOk.headers.get("access-control-allow-origin") === "https://cravely-nine.vercel.app"
+    corsOk.headers.get("access-control-allow-origin") === "https://cravely1.vercel.app"
   );
   const corsBad = await fetch(`${BASE}/api/restaurants`, {
     headers: { Origin: "https://evil.example.com" },

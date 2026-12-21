@@ -200,7 +200,7 @@ export default function ProductDetail() {
       ? `${item.description} Order ${item.name} online from CRAVELY Kitchen with cash on delivery in Karachi.`
       : undefined,
     path: `/product/${id}`,
-    image: item ? `https://cravely-nine.vercel.app${item.image}` : undefined,
+    image: item ? `https://cravely1.vercel.app${item.image}` : undefined,
   });
 
   useEffect(() => {
