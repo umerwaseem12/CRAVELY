@@ -1,7 +1,14 @@
 import { useState } from "react";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Phone, Send, Clock, ArrowUpRight } from "lucide-react";
 import { SITE_URL, breadcrumbLd, useSeo } from "../lib/seo";
 import { api } from "../lib/api";
+
+const CONTACT_ITEMS = [
+  { icon: MapPin, label: "Location", value: "Shop 12, Clifton Block 5, Karachi, Pakistan" },
+  { icon: Phone, label: "Phone", value: "021-35800000", href: "tel:+922135800000" },
+  { icon: Mail, label: "Email", value: "hello@cravely.pk", href: "mailto:hello@cravely.pk" },
+  { icon: Clock, label: "Hours", value: "Open daily, 11:00 AM to 11:30 PM" },
+];
 
 export default function Contact() {
   useSeo({
@@ -39,7 +46,6 @@ export default function Contact() {
   });
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
-
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -59,62 +65,111 @@ export default function Contact() {
   }
 
   return (
-    <section className="about-section contact-section">
-      <div className="about-copy">
-        <span className="section-kicker">GET IN TOUCH</span>
-        <h1>
-          Contact <span>Us</span>
-        </h1>
-        <p>We'd love to hear from you. Reach out anytime.</p>
+    <div className="contact-page">
+      <section className="contact-hero">
+        <div className="contact-hero-inner">
+          <span className="section-kicker">GET IN TOUCH</span>
+          <h1>
+            Contact <span>Us</span>
+          </h1>
+          <p>
+            Need help with an order, a delivery question, or just want to say hello? Reach out to
+            CRAVELY Kitchen any time.
+          </p>
+        </div>
+      </section>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 40, marginTop: 30, maxWidth: 900 }}>
-          <div style={{ flex: "1 1 280px", minWidth: 0 }}>
-          <div>
-            <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
-              <MapPin size={18} color="#ff6b24" /> <span>Karachi, Pakistan</span>
+      <section className="contact-content">
+        <div className="contact-grid">
+          <div className="contact-info">
+            <div className="contact-info-card">
+              <h2>Reach us directly</h2>
+              <p>
+                We are a single kitchen in Karachi. Call, email, or send a message and we will get
+                back to you quickly.
+              </p>
             </div>
-            <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
-              <Phone size={18} color="#ff6b24" /> <span>021-35800000</span>
-            </div>
-            <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
-              <Mail size={18} color="#ff6b24" /> <span>hello@cravely.pk</span>
-            </div>
-          </div>
+
+            {CONTACT_ITEMS.map(({ icon: Icon, label, value, href }) => (
+              <div className="contact-detail" key={label}>
+                <span className="contact-detail-icon">
+                  <Icon size={18} />
+                </span>
+                <div>
+                  <span className="contact-detail-label">{label}</span>
+                  {href ? (
+                    <a href={href} className="contact-detail-value">
+                      {value}
+                    </a>
+                  ) : (
+                    <span className="contact-detail-value">{value}</span>
+                  )}
+                </div>
+              </div>
+            ))}
+
+            <a
+              href="https://maps.google.com/?q=Shop+12+Clifton+Block+5+Karachi"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-map-link"
+            >
+              Open in Google Maps <ArrowUpRight size={15} />
+            </a>
           </div>
 
-          <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 14, flex: "1 1 280px", minWidth: 0 }}>
-            <input
-              type="text"
-              placeholder="Your name"
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              required
-              style={{ padding: 12, background: "#191919", border: "1px solid #ffffff20", color: "#fff", borderRadius: 6 }}
-            />
-            <input
-              type="email"
-              placeholder="Your email"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              required
-              style={{ padding: 12, background: "#191919", border: "1px solid #ffffff20", color: "#fff", borderRadius: 6 }}
-            />
-            <textarea
-              placeholder="Your message"
-              rows={5}
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-              required
-              style={{ padding: 12, background: "#191919", border: "1px solid #ffffff20", color: "#fff", borderRadius: 6, resize: "vertical" }}
-            />
-            <button type="submit" className="primary-btn hero-explore-btn" disabled={submitting} style={{ alignSelf: "flex-start", marginTop: 6 }}>
-              SEND MESSAGE <Send size={17} />
+          <form className="contact-form panel" onSubmit={submit}>
+            <div className="panel-head">
+              <h2>Send a message</h2>
+            </div>
+
+            <div className="form-grid">
+              <label>
+                Your name
+                <input
+                  type="text"
+                  placeholder="Your name"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  required
+                />
+              </label>
+              <label>
+                Your email
+                <input
+                  type="email"
+                  placeholder="you@example.com"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  required
+                />
+              </label>
+            </div>
+
+            <label>
+              Your message
+              <textarea
+                rows={6}
+                placeholder="How can we help?"
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                required
+              />
+            </label>
+
+            <button type="submit" className="btn btn-primary" disabled={submitting}>
+              {submitting ? "Sending..." : "Send message"} <Send size={16} />
             </button>
-            {error && <p style={{ color: "#ff6b6b" }}>{error}</p>}
-            {sent && <p style={{ color: "#5edb91" }}>Thanks! We'll get back to you soon.</p>}
+
+            {error ? <p className="form-error">{error}</p> : null}
+            {sent ? (
+              <p className="form-success">
+                Thanks! We will get back to you soon.
+              </p>
+            ) : null}
           </form>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -144,6 +144,13 @@ export default function Blog() {
             ) : null}
 
             {rest.length ? (
+              <div className="blog-section-heading">
+                <span className="section-kicker">LATEST ARTICLES</span>
+                <h2>More from the kitchen</h2>
+              </div>
+            ) : null}
+
+            {rest.length ? (
               <div className="blog-grid">
                 {rest.map((post) => (
                   <article key={post.slug} className="blog-card">
