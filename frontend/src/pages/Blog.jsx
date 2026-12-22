@@ -90,11 +90,11 @@ export default function Blog() {
         <div className="blog-hero-inner">
           <span className="section-kicker">CRAVELY BLOG</span>
           <h1>
-            Karachi Food <span>Guides</span> &amp; Stories
+            Karachi Food <span>Blog</span>: Guides &amp; Stories
           </h1>
           <p>
-            Real food talk for Karachi. Burgers, pizza, broast, cash on delivery, and family meal
-            ideas — written by the CRAVELY Kitchen team.
+            CRAVELY Kitchen's Karachi food blog shares real food talk for Karachi: burgers, pizza,
+            broast, cash on delivery and family meal ideas.
           </p>
         </div>
       </section>

@@ -21,7 +21,7 @@ const VALUES = [
 
 export default function About() {
   useSeo({
-    title: "About Us — One Kitchen, Fresh Food in Karachi",
+    title: "About Us — CRAVELY Kitchen in Karachi",
     description:
       "Learn about CRAVELY Kitchen: one kitchen, fresh ingredients, honest prices and cash on delivery. Serving burgers, pizza, fried chicken and desserts in Karachi.",
     path: "/about",
@@ -48,11 +48,11 @@ export default function About() {
         <div className="about-hero-inner">
           <span className="section-kicker">ABOUT US</span>
           <h1>
-            About <span>CRAVELY</span>
+            About <span>CRAVELY Kitchen</span>
           </h1>
           <p>
-            CRAVELY Kitchen — one kitchen, one standard. Fresh ingredients, honest prices, cash on
-            delivery across Karachi.
+            Learn about CRAVELY Kitchen: one kitchen, one standard. Fresh ingredients, honest prices,
+            cash on delivery across Karachi.
           </p>
           <div className="about-hero-actions">
             <Link to="/" className="btn btn-primary">

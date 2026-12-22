@@ -73,7 +73,7 @@ export default function Contact() {
             Contact <span>Us</span>
           </h1>
           <p>
-            Need help with an order, a delivery question, or just want to say hello? Reach out to
+            Need help with food delivery in Karachi, an order or a delivery question? Reach out to
             CRAVELY Kitchen any time.
           </p>
         </div>
