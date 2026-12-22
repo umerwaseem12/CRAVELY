@@ -148,6 +148,39 @@
         "publisher": { "@id": "https://cravely1.vercel.app/#restaurant" }
       }
     </script>
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "url": "https://cravely1.vercel.app/contact",
+          "name": "Contact CRAVELY Kitchen",
+          "mainEntity": {
+            "@type": "Organization",
+            "@id": "https://cravely1.vercel.app/#restaurant",
+            "name": "CRAVELY Kitchen",
+            "telephone": "+92-21-35800000",
+            "email": "hello@cravely.pk",
+            "url": "https://cravely1.vercel.app",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Shop 12, Clifton Block 5",
+              "addressLocality": "Karachi",
+              "addressRegion": "Sindh",
+              "addressCountry": "PK"
+            }
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cravely1.vercel.app/" },
+            { "@type": "ListItem", "position": 2, "name": "Contact Us", "item": "https://cravely1.vercel.app/contact" }
+          ]
+        }
+      ]
+    </script>
   </head>
   <body>
     <div id="root"></div>
