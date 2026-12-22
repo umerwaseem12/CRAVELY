@@ -331,6 +331,7 @@ export const blogPosts = [
       "A practical comparison of pizza and fried chicken for your next family night in Karachi, with tips to plan the order.",
     relatedLinks: [
       { to: "/#categories", label: "Browse pizza, fried chicken and more on the CRAVELY Kitchen menu" },
+      { to: "/blog/chicken-tikka-pizza-karachi", label: "Chicken tikka pizza in Karachi: the desi favourite explained" },
       { to: "/blog/cash-on-delivery-food-ordering-karachi", label: "Cash on delivery food ordering in Karachi: how it works" },
       { to: "/blog/best-burger-karachi", label: "How to choose the best burger in Karachi" },
       { to: "/contact", label: "Contact CRAVELY Kitchen" },
@@ -476,6 +477,320 @@ export const blogPosts = [
       {
         type: "p",
         text: "Delivery usually takes about 25 to 45 minutes depending on your area and traffic. Every order is cooked fresh when you place it.",
+      },
+    ],
+  },
+  {
+    slug: "chicken-tikka-pizza-karachi",
+    title: "Chicken Tikka Pizza in Karachi: The Desi Favourite, Explained",
+    metaTitle: "Chicken Tikka Pizza in Karachi | CRAVELY Kitchen",
+    metaDescription:
+      "Chicken tikka pizza Karachi guide: what makes it good, sizes, add-ons, pairings, delivery tips and CRAVELY prices with cash on delivery.",
+    date: "2026-12-22",
+    image: "/images/products/pizza-1.jpg?v=2",
+    imageAlt: "Chicken Tikka Pizza with tandoori chicken, red onion, mozzarella and fresh coriander from CRAVELY Kitchen in Karachi",
+    excerpt:
+      "Everything that makes chicken tikka pizza Karachi's favourite fusion dish: the marinade, the cheese, the right size, smart add-ons, and how to get it hot at your door.",
+    relatedLinks: [
+      { to: "/#categories", label: "Order pizza, burgers and fried chicken from the CRAVELY Kitchen menu" },
+      { to: "/product/p1", label: "Chicken Tikka Pizza on the CRAVELY menu" },
+      { to: "/blog/pizza-vs-fried-chicken-family-night", label: "Pizza vs fried chicken for family night" },
+      { to: "/blog/cash-on-delivery-food-ordering-karachi", label: "Cash on delivery food ordering in Karachi: how it works" },
+      { to: "/about", label: "About CRAVELY Kitchen" },
+    ],
+    content: [
+      {
+        type: "p",
+        text: "Ask anyone in the city to name one pizza that feels truly local, and the answer is almost always the same. The chicken tikka pizza Karachi loves is not an imported idea copied from a chain. It is a fusion born in this city: Italian-style pizza topped with the smoky, spicy flavour of Pakistani tandoori tikka. It is familiar and exciting in the same bite. This guide covers what makes a good one, how to choose the right size, which add-ons are worth the money, and how to order it so it reaches your door hot, fresh and full of flavour.",
+      },
+      {
+        type: "h2",
+        text: "What is chicken tikka pizza?",
+      },
+      {
+        type: "p",
+        text: "A chicken tikka pizza starts with a classic pizza base, tomato sauce and a generous layer of mozzarella. On top comes chicken tikka: boneless pieces marinated in yoghurt, ginger, garlic, red chilli and spices, then grilled or roasted until the edges char and turn smoky. Red onion goes on for crunch and a little sweetness. Fresh coriander is scattered at the end for a herbal, desi finish. The result takes the best of both worlds. You get the melted cheese and soft crust of a pizza, and the bold, charcoal-kissed spice of tikka. It is comfort food with character.",
+      },
+      {
+        type: "p",
+        text: "That is also why it works so well for get-togethers in Karachi. Everyone knows pizza. Everyone knows tikka. So nobody has to be convinced to try something new, and the table goes quiet for the right reason.",
+      },
+      {
+        type: "h2",
+        text: "Why Karachi loves it so much",
+      },
+      {
+        type: "h3",
+        text: "The taste is already in our blood",
+      },
+      {
+        type: "p",
+        text: "We grow up eating chicken tikka at dinners, dawats and roadside grills. The flavour is tied to good memories. When that flavour shows up on a pizza, it feels like home but also like a treat. The smoky spice cuts through the richness of the melted cheese, so even a heavy slice stays enjoyable from first bite to last.",
+      },
+      {
+        type: "h3",
+        text: "It suits every kind of gathering",
+      },
+      {
+        type: "p",
+        text: "A chicken tikka pizza fits a cricket match on the sofa, a birthday with children, a late dinner after work or a family night with everyone around one table. It is easy to share, easy to eat with one hand and easy to pair with almost anything on a menu. No one has to explain it, and no one has to be persuaded.",
+      },
+      {
+        type: "h3",
+        text: "It brings the spice without the effort",
+      },
+      {
+        type: "p",
+        text: "Some spicy food needs rice, raita, salad and a proper table setting. A chicken tikka pizza delivers big flavour in a simple slice. You get the tikka taste in a relaxed, mess-free format, and that is exactly what people want on a busy evening or a lazy weekend.",
+      },
+      {
+        type: "h2",
+        text: "What separates a great chicken tikka pizza from an average one",
+      },
+      {
+        type: "h3",
+        text: "1. The chicken itself",
+      },
+      {
+        type: "p",
+        text: "The chicken should be the star. Good tikka pizza uses real boneless chicken pieces that are marinated properly and cooked until juicy, not dry and chewy. The marinade should taste of spice and smoke, not just red food colour. If a slice looks bright red but tastes flat, the chicken was rushed. If the pieces are tender, a little charred at the edges and full of flavour, the kitchen did its job.",
+      },
+      {
+        type: "h3",
+        text: "2. The base and the cheese",
+      },
+      {
+        type: "p",
+        text: "A good base holds its shape without being hard. It should be baked enough that the bottom is crisp and the inside is soft, not raw or doughy. The cheese matters just as much. Mozzarella should melt into a smooth, stretchy layer without turning greasy. Too little cheese and the toppings feel dry. Too much and the slice collapses. The right balance lets the tikka and onion stay visible and flavourful.",
+      },
+      {
+        type: "h3",
+        text: "3. The onion and coriander",
+      },
+      {
+        type: "p",
+        text: "Red onion is not just decoration. Its crunch and mild sweetness balance the heat of the tikka. Fresh coriander added after baking gives a clean, herby lift. These two simple additions are the difference between a pizza that tastes heavy and one that tastes complete.",
+      },
+      {
+        type: "h3",
+        text: "4. The sauce ratio",
+      },
+      {
+        type: "p",
+        text: "Too much tomato sauce and the base turns soggy. Too little and the pizza tastes dry. A well-made chicken tikka pizza uses a thin, even layer of sauce so the cheese and tikka stay the main flavours. When a kitchen gets this right, the slice stays firm all the way to your door.",
+      },
+      {
+        type: "h3",
+        text: "5. It is made when you order",
+      },
+      {
+        type: "p",
+        text: "A pizza that sits under heat lamp loses its crispness, and the chicken turns rubbery. A pizza that is stretched, topped and baked only after you order keeps its cheese stretch and smoky tikka flavour. At CRAVELY Kitchen, every pizza is cooked to order and never reheated. That is the standard we hold for every order.",
+      },
+      {
+        type: "h2",
+        text: "CRAVELY Kitchen's Chicken Tikka Pizza",
+      },
+      {
+        type: "p",
+        text: "Our Chicken Tikka Pizza brings together tandoori chicken tikka, red onion, mozzarella and fresh coriander on a freshly baked base. It is one of our featured items, and for good reason: it is the pizza people come back for. Every order is cooked after you place it, packed hot and delivered across Karachi. It is the kind of pizza that looks good in the box, smells better when you open it and tastes even better on the second slice. If you are sharing, order a large and watch what happens to the table.",
+      },
+      {
+        type: "h2",
+        text: "How to choose the right size",
+      },
+      {
+        type: "p",
+        text: "At CRAVELY Kitchen, the Chicken Tikka Pizza is priced at Rs. 1,250 for a medium. You can change the size at checkout.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Small (Rs. 950): good for one hungry person or two light eaters, and a smart pick for children or a solo meal.",
+          "Medium (Rs. 1,250): the everyday choice for two people, or for a small family sharing with a side.",
+          "Large (Rs. 1,650): made for three to four people, or for a family night with a bucket of fried chicken or wings on the side.",
+        ],
+      },
+      {
+        type: "p",
+        text: "A simple rule works well: count how many people are eating, then add one extra slice per person if the evening is long. If you are still unsure, go one size up. Pizza is just as good the next morning, so extra never goes to waste.",
+      },
+      {
+        type: "h2",
+        text: "Smart add-ons that are worth it",
+      },
+      {
+        type: "p",
+        text: "The right add-ons make a good pizza great. Here is how we recommend customising your Chicken Tikka Pizza:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Want more of the main flavour? Add extra chicken tikka for Rs. 200 and make every slice a proper tikka bite.",
+          "Love cheese? Extra mozzarella for Rs. 150 gives a thicker, stretchier layer.",
+          "Like crunch? Extra red onion for Rs. 60 keeps the slice fresh and light.",
+          "Need heat? Jalapeños for Rs. 80 bring a sharp, bright kick that suits the tikka spice.",
+          "Want a cleaner desi finish? Extra coriander for Rs. 40 adds freshness for very little cost.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Pick one or two add-ons and stop there. Too many extras hide the flavour that made you order the pizza in the first place.",
+      },
+      {
+        type: "h2",
+        text: "What to pair with your tikka pizza",
+      },
+      {
+        type: "h3",
+        text: "Cold drinks",
+      },
+      {
+        type: "p",
+        text: "Tikka is spicy, so something cold is almost mandatory. A chilled Pepsi 1.5L (Rs. 250) is the classic table choice. For something lighter, Fresh Lime Soda (Rs. 220) or a Mint Margarita (Rs. 290) cools the tongue and cuts through the cheese. Creamy shake fans can go for a Nutella Shake (Rs. 480) or a Chocolate Shake (Rs. 450).",
+      },
+      {
+        type: "h3",
+        text: "Sides for a fuller table",
+      },
+      {
+        type: "p",
+        text: "If the pizza is the main event, add something to share. Spicy Wings (6 pcs) for Rs. 720 bring extra heat and crunch. Popcorn Chicken for Rs. 490 keeps children happy. Fresh Lime Soda and a few wings turn one pizza into a proper table spread.",
+      },
+      {
+        type: "h3",
+        text: "Dessert to finish",
+      },
+      {
+        type: "p",
+        text: "End the meal on a sweet note. A Molten Chocolate Cake (Rs. 550) with a flowing chocolate centre feels like a celebration. A New York Cheesecake Slice (Rs. 480) is cool and creamy after a spicy slice. And if you want something traditional, Gulab Jamun (Rs. 290) or Kheer (Rs. 260) fit a desi table perfectly.",
+      },
+      {
+        type: "h2",
+        text: "How to order so the pizza arrives perfect",
+      },
+      {
+        type: "p",
+        text: "Pizza is at its best the moment it leaves the oven. To get it close to that at home, order smart:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Keep the box flat on the ride. A tilted box slides toppings to one side.",
+          "Order sides and drinks in the same order so everything arrives together.",
+          "If you want extra cheese, add it before checkout rather than after. Add-ons go into the oven, not on a finished slice.",
+          "Open the lid right away when the pizza reaches you. Trapped steam makes the base soft.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Delivery across Karachi usually takes about 25 to 45 minutes, depending on your area and traffic. Every order is cooked fresh when you place it. For locations further out, order a little earlier on weekend evenings when the roads are busy.",
+      },
+      {
+        type: "h2",
+        text: "Cash on delivery: pay at your door",
+      },
+      {
+        type: "p",
+        text: "At CRAVELY Kitchen, cash on delivery is the only payment method. That means you do not need a card, a bank app or an online account to enjoy your chicken tikka pizza. Place the order, and pay the rider in cash when the food reaches your door. Keep the exact amount ready if you can, and make sure your phone is nearby so the rider can find your address without delay. It is simple, secure and comfortable, especially for families and first-time orders.",
+      },
+      {
+        type: "h2",
+        text: "How to build a complete order in four steps",
+      },
+      {
+        type: "ul",
+        items: [
+          "Open the CRAVELY Kitchen menu and choose your pizza size: small, medium or large.",
+          "Add one or two extras, like extra chicken tikka or extra mozzarella.",
+          "Add drinks, a side or a dessert to complete the meal.",
+          "Check out with your address, pay cash on delivery and wait for fresh hot pizza at your door.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "A short history of the desi pizza",
+      },
+      {
+        type: "p",
+        text: "Pizza arrived in Pakistan through international chains and quickly became a favourite for birthdays and family dinners. But it did not stay Italian for long. Local kitchens began folding our own flavours into the cheese and crust. The chicken tikka pizza is the best example of that idea. It takes a global dish and makes it ours, using a topping that every Karachi family already trusts. That is why it has stayed on menus for decades while many other pizza ideas came and went. It is not a trend. It is a local classic.",
+      },
+      {
+        type: "h2",
+        text: "Common mistakes to avoid when ordering",
+      },
+      {
+        type: "p",
+        text: "Even a great pizza can be ruined by small mistakes. Avoid these:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Ordering too small for the group. Sharing gets awkward when there are fewer slices than people.",
+          "Adding five extras. Too many toppings make the base soggy and hide the tikka.",
+          "Ignoring the spice level. If children will share the pizza, keep jalapeños on the side or skip them.",
+          "Waiting too long to eat. Open the box and serve right away for the best crust.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Frequently Asked Questions",
+      },
+      {
+        type: "h3",
+        text: "What is on CRAVELY's Chicken Tikka Pizza?",
+      },
+      {
+        type: "p",
+        text: "It is topped with tandoori chicken tikka, red onion, mozzarella and fresh coriander on a freshly baked pizza base.",
+      },
+      {
+        type: "h3",
+        text: "How much does Chicken Tikka Pizza cost at CRAVELY Kitchen?",
+      },
+      {
+        type: "p",
+        text: "A medium Chicken Tikka Pizza is Rs. 1,250. A small is Rs. 950, and a large is Rs. 1,650. Extras like extra chicken tikka and extra mozzarella cost a little more.",
+      },
+      {
+        type: "h3",
+        text: "Is chicken tikka pizza spicy?",
+      },
+      {
+        type: "p",
+        text: "It has a medium spice level from the tikka marinade. Most people enjoy it, including older children. If you want more heat, add jalapeños.",
+      },
+      {
+        type: "h3",
+        text: "Which size is best for two people?",
+      },
+      {
+        type: "p",
+        text: "A medium is a comfortable choice for two people. If you are very hungry or want leftovers, go for a large.",
+      },
+      {
+        type: "h3",
+        text: "Can I pay online for my pizza order?",
+      },
+      {
+        type: "p",
+        text: "No. CRAVELY Kitchen accepts cash on delivery only. You pay the rider when your food arrives at your door.",
+      },
+      {
+        type: "h3",
+        text: "How long does delivery take in Karachi?",
+      },
+      {
+        type: "p",
+        text: "Delivery usually takes about 25 to 45 minutes, depending on your area and traffic. Every pizza is cooked to order.",
+      },
+      {
+        type: "h2",
+        text: "Try the chicken tikka pizza Karachi orders again and again",
+      },
+      {
+        type: "p",
+        text: "A great chicken tikka pizza is simple to judge. The chicken should be juicy and smoky, the cheese should stretch, the base should hold, and the last bite should taste as good as the first. When all four come together, you get a pizza that feels like a Karachi original. Open the CRAVELY Kitchen menu, pick your size, add your favourite extras and place your order with cash on delivery anywhere in Karachi. Fresh, hot and made for your table.",
       },
     ],
   },
