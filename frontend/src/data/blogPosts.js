@@ -171,8 +171,8 @@ export const blogPosts = [
     metaDescription:
       "Learn how cash on delivery food ordering in Karachi works: how to order online, what happens at your door, and tips for a smooth delivery.",
     date: "2026-12-18",
-    image: "/images/blog/cash-on-delivery-rider.jpg",
-    imageAlt: "Cartoon delivery rider on an orange scooter bringing a cash on delivery order in Karachi",
+    image: "/images/blog/cash-on-delivery-rider-karachi.jpg",
+    imageAlt: "Cartoon delivery rider in a red helmet and red shirt on an orange scooter with an orange delivery box, bringing a cash on delivery order in Karachi",
     excerpt:
       "How cash on delivery works at CRAVELY Kitchen, from placing your order to paying the rider at your door.",
     relatedLinks: [
