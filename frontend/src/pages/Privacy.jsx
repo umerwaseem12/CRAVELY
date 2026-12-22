@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
-import { useSeo } from "../lib/seo";
+import { SITE_URL, breadcrumbLd, useSeo } from "../lib/seo";
 
 const H2 = ({ children }) => (
   <h2 style={{ fontSize: 22, marginTop: 36, marginBottom: 12, color: "#fff" }}>{children}</h2>
@@ -22,6 +22,20 @@ export default function Privacy() {
     description:
       "Read how CRAVELY Kitchen collects, uses and protects your personal data when you order food online in Karachi. Contact hello@cravely.pk.",
     path: "/privacy",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        url: `${SITE_URL}/privacy`,
+        name: "Privacy Policy — CRAVELY Kitchen",
+        inLanguage: "en-PK",
+        isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website` },
+      },
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Privacy Policy", path: "/privacy" },
+      ]),
+    ],
   });
 
   return (

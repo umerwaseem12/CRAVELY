@@ -16,7 +16,7 @@ import StarRating from "../components/ui/StarRating";
 import { Loader } from "../components/ui/Loader";
 import { api } from "../lib/api";
 import { money } from "../lib/format";
-import { useSeo } from "../lib/seo";
+import { SITE_URL, absoluteUrl, breadcrumbLd, useSeo } from "../lib/seo";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
@@ -39,9 +39,60 @@ export default function RestaurantDetail() {
   const [reviewComment, setReviewComment] = useState("");
   const [reviewStatus, setReviewStatus] = useState("");
 
+  const hasRating = restaurant && Number(restaurant.ratingCount) > 0 && Number(restaurant.rating) > 0;
   useSeo({
-    title: restaurant?.name ? `${restaurant.name} — Order Online in Karachi` : "Restaurant",
+    title: restaurant?.name
+      ? `${restaurant.name} — Food Delivery in Karachi`
+      : error
+        ? "Restaurant Not Found"
+        : "Restaurant",
+    description: restaurant?.description
+      ? `${restaurant.description} Order online with cash on delivery in Karachi.`
+      : undefined,
     path: `/restaurant/${slug}`,
+    image: restaurant?.coverImage || restaurant?.image ? absoluteUrl(restaurant.coverImage || restaurant.image) : undefined,
+    imageAlt: restaurant?.name ? `${restaurant.name} in Karachi` : undefined,
+    noindex: !!error,
+    jsonLd:
+      restaurant && !error
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "Restaurant",
+              "@id": `${SITE_URL}/restaurant/${slug}#restaurant`,
+              name: restaurant.name,
+              description: restaurant.description || undefined,
+              url: `${SITE_URL}/restaurant/${slug}`,
+              image: restaurant.coverImage || restaurant.image
+                ? [absoluteUrl(restaurant.coverImage || restaurant.image)]
+                : undefined,
+              servesCuisine: restaurant.cuisine
+                ? String(restaurant.cuisine).split(",").map((c) => c.trim()).filter(Boolean)
+                : undefined,
+              telephone: restaurant.phone || undefined,
+              priceRange: "Rs 200 - Rs 2500",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: restaurant.address || undefined,
+                addressLocality: restaurant.city || "Karachi",
+                addressRegion: "Sindh",
+                addressCountry: "PK",
+              },
+              hasMenu: `${SITE_URL}/#categories`,
+              aggregateRating: hasRating
+                ? {
+                    "@type": "AggregateRating",
+                    ratingValue: Number(restaurant.rating),
+                    reviewCount: Number(restaurant.ratingCount),
+                  }
+                : undefined,
+            },
+            breadcrumbLd([
+              { name: "Home", path: "/" },
+              { name: restaurant.name, path: `/restaurant/${slug}` },
+            ]),
+          ]
+        : null,
   });
 
   const load = useCallback(async () => {

@@ -15,7 +15,7 @@
     />
     <meta
       name="keywords"
-      content="CRAVELY, CRAVELY Kitchen, food delivery Karachi, burgers Karachi, pizza Karachi, fried chicken Karachi, online food order Karachi, cash on delivery"
+      content="food delivery in Karachi, order food online Karachi, burger delivery Karachi, pizza delivery Karachi, broast Karachi, fried chicken Karachi, cash on delivery, CRAVELY Kitchen"
     />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="CRAVELY Kitchen" />
@@ -35,6 +35,8 @@
       content="https://cravely1.vercel.app/images/hero-burger-poster.jpg"
     />
     <meta property="og:image:alt" content="CRAVELY Kitchen flame-grilled burger" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="CRAVELY — Crave it. Own the flavour." />
@@ -116,15 +118,34 @@
         "paymentAccepted": "Cash",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "Shop 12, Clifton Block 5",
           "addressLocality": "Karachi",
           "addressRegion": "Sindh",
           "addressCountry": "PK"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "11:00",
+          "closes": "23:30"
         },
         "areaServed": {
           "@type": "City",
           "name": "Karachi"
         },
         "hasMenu": "https://cravely1.vercel.app/#categories"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://cravely1.vercel.app/#website",
+        "url": "https://cravely1.vercel.app/",
+        "name": "CRAVELY",
+        "alternateName": "CRAVELY Kitchen",
+        "inLanguage": "en-PK",
+        "publisher": { "@id": "https://cravely1.vercel.app/#restaurant" }
       }
     </script>
   </head>

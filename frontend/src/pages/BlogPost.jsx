@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowUpRight, Calendar, Clock } from "lucide-react";
 import { api } from "../lib/api";
-import { SITE_URL, useSeo } from "../lib/seo";
+import { SITE_URL, breadcrumbLd, organizationLd, useSeo } from "../lib/seo";
 
 function formatDate(value) {
   if (!value) return "";
@@ -44,6 +44,15 @@ export default function BlogPost() {
       : `${SITE_URL}${post.coverImage}`
     : undefined;
 
+  const wordCount = post?.content
+    ? String(post.content)
+        .replace(/<[^>]*>/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean).length
+    : 0;
+  const isCravelyAuthor = !post?.author || /cravely/i.test(post.author);
+
   useSeo({
     title: post ? post.metaTitle || post.title : status === "notfound" ? "Post Not Found" : "Blog Post",
     brandSuffix: post?.metaTitle ? false : true,
@@ -52,27 +61,44 @@ export default function BlogPost() {
       : "The blog post you are looking for is not available.",
     path: `/blog/${post?.slug || slug}`,
     image: imageUrl,
+    imageAlt: post?.coverImageAlt || post?.title || undefined,
     type: post ? "article" : "website",
     noindex: !post,
-    jsonLd: post
+    article: post
       ? {
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: post.title,
-          description: post.metaDescription || post.excerpt || post.title,
-          datePublished: post.publishedAt,
-          dateModified: post.updatedAt || post.publishedAt,
-          image: imageUrl ? [imageUrl] : undefined,
-          author: { "@type": "Organization", name: post.author || "CRAVELY Kitchen" },
-          publisher: {
-            "@type": "Organization",
-            name: "CRAVELY Kitchen",
-            logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon.svg` },
-          },
-          mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog/${post.slug}` },
-          articleSection: "Food Guide",
-          inLanguage: "en-PK",
+          publishedTime: post.publishedAt || undefined,
+          modifiedTime: post.updatedAt || post.publishedAt || undefined,
+          author: post.author || "CRAVELY Kitchen",
+          section: "Food Guide",
         }
+      : null,
+    jsonLd: post
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: post.title,
+            description: post.metaDescription || post.excerpt || post.title,
+            datePublished: post.publishedAt,
+            dateModified: post.updatedAt || post.publishedAt,
+            image: imageUrl ? [imageUrl] : undefined,
+            author: isCravelyAuthor
+              ? organizationLd()
+              : { "@type": "Person", name: post.author },
+            publisher: organizationLd(),
+            mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog/${post.slug}` },
+            isPartOf: { "@type": "Blog", "@id": `${SITE_URL}/blog#blog`, url: `${SITE_URL}/blog` },
+            articleSection: "Food Guide",
+            inLanguage: "en-PK",
+            wordCount: wordCount || undefined,
+            timeRequired: `PT${post.readTimeMinutes || 1}M`,
+          },
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        ]
       : null,
   });
 

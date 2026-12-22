@@ -1,13 +1,13 @@
 import { ArrowUpRight, ChefHat, Clock, HelpCircle, ShieldCheck, Store } from "lucide-react";
 import { Link } from "react-router-dom";
 import { MENU_ITEMS } from "../lib/format";
-import { useSeo } from "../lib/seo";
+import { breadcrumbLd, useSeo } from "../lib/seo";
 
 const FAQS = [
   { q: "What is CRAVELY Kitchen?", a: "CRAVELY Kitchen is a single restaurant serving burgers, pizzas, fried chicken, cold drinks and desserts. Fresh ingredients, honest prices, cash on delivery." },
   { q: "Where are your branches?", a: "We currently have branches only in Karachi." },
   { q: "Do you offer delivery?", a: "Yes, we deliver across Karachi. Cash on delivery available." },
-  { q: "How can I place an order?", a: "Browse our menu, add items to your cart and checkout. We'll handle the rest." },
+  { q: "How can I order food online?", a: "Browse our menu, add items to your cart and checkout with cash on delivery. We deliver across Karachi." },
   { q: "What payment methods do you accept?", a: "Cash on delivery only." },
   { q: "How long does delivery take?", a: "Typically 25-45 minutes depending on your location." },
 ];
@@ -18,15 +18,21 @@ export default function About() {
     description:
       "Learn about CRAVELY Kitchen: one kitchen, fresh ingredients, honest prices and cash on delivery. Serving burgers, pizza, fried chicken and desserts in Karachi.",
     path: "/about",
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: FAQS.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    },
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "About Us", path: "/about" },
+      ]),
+    ],
   });
   return (
     <div>

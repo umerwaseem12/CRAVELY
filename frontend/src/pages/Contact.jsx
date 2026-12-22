@@ -1,14 +1,41 @@
 import { useState } from "react";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
-import { useSeo } from "../lib/seo";
+import { SITE_URL, breadcrumbLd, useSeo } from "../lib/seo";
 import { api } from "../lib/api";
 
 export default function Contact() {
   useSeo({
-    title: "Contact Us — CRAVELY Kitchen Karachi",
+    title: "Contact Us — Food Delivery in Karachi",
     description:
-      "Get in touch with CRAVELY Kitchen in Karachi. Call 021-35800000, email hello@cravely.pk or send us a message online.",
+      "Need help with a food order in Karachi? Call CRAVELY Kitchen at 021-35800000, email hello@cravely.pk or send a message online.",
     path: "/contact",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        url: `${SITE_URL}/contact`,
+        name: "Contact CRAVELY Kitchen",
+        mainEntity: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#restaurant`,
+          name: "CRAVELY Kitchen",
+          telephone: "+92-21-35800000",
+          email: "hello@cravely.pk",
+          url: SITE_URL,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Shop 12, Clifton Block 5",
+            addressLocality: "Karachi",
+            addressRegion: "Sindh",
+            addressCountry: "PK",
+          },
+        },
+      },
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Contact Us", path: "/contact" },
+      ]),
+    ],
   });
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);

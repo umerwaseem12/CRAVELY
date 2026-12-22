@@ -4,7 +4,7 @@ import { loadBackendMenu } from "../lib/menu";
 import { ArrowLeft, ArrowUpRight, Minus, Plus } from "lucide-react";
 import { ITEM_ADDONS, MENU_ITEMS, PIZZA_SIZES, money, pizzaSizePrice } from "../lib/format";
 import { useCart } from "../context/CartContext";
-import { useSeo } from "../lib/seo";
+import { SITE_URL, breadcrumbLd, organizationLd, useSeo } from "../lib/seo";
 
 const RESTAURANT_PLACEHOLDER = { id: "cravely-kitchen", name: "CRAVELY Kitchen", slug: "cravely-kitchen" };
 
@@ -194,13 +194,46 @@ export default function ProductDetail() {
   const [adding, setAdding] = useState(false);
   const [error, setError] = useState("");
 
+  const productUrl = `${SITE_URL}/product/${id}`;
   useSeo({
-    title: item ? `${item.name} — Order Online in Karachi` : "Menu item",
+    title: item ? `${item.name} — Order Online in Karachi` : "Menu Item Not Found",
+    brandSuffix: !!item,
     description: item
       ? `${item.description} Order ${item.name} online from CRAVELY Kitchen with cash on delivery in Karachi.`
       : undefined,
-    path: `/product/${id}`,
-    image: item ? `https://cravely1.vercel.app${item.image}` : undefined,
+    path: item ? `/product/${id}` : "/",
+    image: item ? `${SITE_URL}${item.image}` : undefined,
+    imageAlt: item ? `${item.name} from CRAVELY Kitchen in Karachi` : undefined,
+    noindex: !item,
+    jsonLd: item
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "@id": `${productUrl}#product`,
+            name: item.name,
+            description: item.description,
+            image: [`${SITE_URL}${item.image}`],
+            sku: item.id,
+            category: item.category,
+            brand: { "@type": "Brand", name: "CRAVELY Kitchen" },
+            offers: {
+              "@type": "Offer",
+              url: productUrl,
+              price: Number(item.price),
+              priceCurrency: "PKR",
+              availability: "https://schema.org/InStock",
+              itemCondition: "https://schema.org/NewCondition",
+              seller: organizationLd(),
+            },
+          },
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: item.category, path: "/#categories" },
+            { name: item.name, path: `/product/${id}` },
+          ]),
+        ]
+      : null,
   });
 
   useEffect(() => {

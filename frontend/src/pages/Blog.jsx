@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Calendar, Clock } from "lucide-react";
 import { api } from "../lib/api";
-import { useSeo } from "../lib/seo";
+import { SITE_URL, breadcrumbLd, useSeo } from "../lib/seo";
 
 function formatDate(value) {
   if (!value) return "";
@@ -14,15 +14,54 @@ function formatDate(value) {
 }
 
 export default function Blog() {
-  useSeo({
-    title: "Blog — Food Guides for Karachi",
-    description:
-      "Read CRAVELY Kitchen food guides for Karachi: burgers, pizza, fried chicken, cash on delivery and family meal ideas.",
-    path: "/blog",
-  });
-
   const [posts, setPosts] = useState(null);
   const [error, setError] = useState("");
+
+  const postList = posts || [];
+  const blogDescription =
+    "CRAVELY Kitchen food blog for Karachi: helpful guides on burgers, pizza, broast, cash on delivery and family meal ideas.";
+
+  useSeo({
+    title: "Karachi Food Blog — Burgers, Pizza & Broast Guides",
+    description: blogDescription,
+    path: "/blog",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/blog#page`,
+        url: `${SITE_URL}/blog`,
+        name: "CRAVELY Blog — Food Guides for Karachi",
+        description: blogDescription,
+        inLanguage: "en-PK",
+        isPartOf: {
+          "@type": "Blog",
+          "@id": `${SITE_URL}/blog#blog`,
+          name: "CRAVELY Blog",
+          url: `${SITE_URL}/blog`,
+          publisher: { "@type": "Organization", name: "CRAVELY Kitchen", url: SITE_URL },
+        },
+      },
+      ...(postList.length
+        ? [
+            {
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              itemListElement: postList.map((post, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                url: `${SITE_URL}/blog/${post.slug}`,
+                name: post.title,
+              })),
+            },
+          ]
+        : []),
+      breadcrumbLd([
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+      ]),
+    ],
+  });
 
   useEffect(() => {
     let active = true;
@@ -51,11 +90,11 @@ export default function Blog() {
         <div className="blog-hero-inner">
           <span className="section-kicker">CRAVELY BLOG</span>
           <h1>
-            Food <span>Guides</span> &amp; Stories
+            Karachi Food <span>Guides</span> &amp; Stories
           </h1>
           <p>
-            Real food talk for Karachi. Burgers, pizza, fried chicken, cash on delivery, and family
-            meal ideas — written by the CRAVELY Kitchen team.
+            Real food talk for Karachi. Burgers, pizza, broast, cash on delivery, and family meal
+            ideas — written by the CRAVELY Kitchen team.
           </p>
         </div>
       </section>
